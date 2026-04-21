@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EarthWise — MYP Year 5 I&S Revision Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --moss: #2d5a3d;
+    --sage: #4a7c59;
+    --fern: #6aab7a;
+    --lime: #9fd77a;
+    --cream: #f5f0e8;
+    --sand: #e8dfc9;
+    --amber: #c8872a;
+    --rust: #9e4c1e;
+    --sky: #4a9bb5;
+    --dusk: #2d6a7f;
+    --text: #1a1a1a;
+    --muted: #555;
+    --light-text: #f5f0e8;
+    --indigo: #4a4a9b;
+    --gold: #d4a843;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--forest);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(26,58,42,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(106,171,122,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 2rem;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--lime);
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .nav-logo span { color: var(--cream); }
+
+  .nav-links {
+    display: flex;
+    gap: 0.1rem;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .nav-links a {
+    color: rgba(245,240,232,0.7);
+    text-decoration: none;
+    font-size: 0.73rem;
+    font-weight: 500;
+    padding: 0.35rem 0.6rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--lime); background: rgba(106,171,122,0.1); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(74,124,89,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(45,106,127,0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(26,58,42,0.5) 0%, transparent 50%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: var(--lime);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    position: relative;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    position: relative;
+    animation: fadeUp 0.8s 0.15s ease both;
+    max-width: 900px;
+  }
+  .hero h1 em { font-style: italic; color: var(--lime); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(245,240,232,0.7);
+    max-width: 600px;
+    margin: 1.5rem auto 0;
+    line-height: 1.7;
+    position: relative;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .criteria-row {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+    position: relative;
+    animation: fadeUp 0.8s 0.45s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .crit-pill {
+    background: rgba(106,171,122,0.15);
+    border: 1px solid rgba(106,171,122,0.3);
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .crit-pill strong { color: var(--lime); font-family: 'DM Mono', monospace; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.4);
+    animation: fadeUp 1s 0.8s ease both;
+  }
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 2px solid rgba(106,171,122,0.5);
+    border-bottom: 2px solid rgba(106,171,122,0.5);
+    transform: rotate(45deg);
+    animation: bounce 1.5s infinite;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    color: rgba(245,240,232,0.7);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(106,171,122,0.3), transparent);
+    margin: 0;
+  }
+
+  /* CRITERIA CARDS */
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 3rem;
+  }
+
+  .crit-card {
+    background: rgba(45,90,61,0.3);
+    border: 1px solid rgba(106,171,122,0.2);
+    border-radius: 12px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .crit-card:hover { background: rgba(45,90,61,0.5); border-color: rgba(106,171,122,0.4); transform: translateY(-3px); }
+
+  .crit-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--lime);
+    opacity: 0.6;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .crit-name { font-weight: 600; font-size: 1rem; margin-bottom: 0.8rem; color: var(--cream); }
+  .crit-desc { font-size: 0.85rem; color: rgba(245,240,232,0.65); line-height: 1.6; }
+
+  .crit-skills { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .skill-item { font-size: 0.78rem; color: rgba(245,240,232,0.6); padding-left: 0.8rem; position: relative; }
+  .skill-item::before { content: '→'; position: absolute; left: 0; color: var(--fern); }
+
+  /* TOPIC CARDS */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .topic-card {
+    background: rgba(26,58,42,0.6);
+    border: 1px solid rgba(106,171,122,0.2);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .topic-card:hover { border-color: rgba(106,171,122,0.5); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+  .topic-header {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid rgba(106,171,122,0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .topic-icon { font-size: 2rem; flex-shrink: 0; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: rgba(106,171,122,0.1); border-radius: 10px; }
+  .topic-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+
+  .topic-criteria-tags { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 0.65rem; padding: 0.15rem 0.4rem; border-radius: 3px; font-weight: 500; }
+  .tag-a { background: rgba(200,135,42,0.2); color: #e8a84a; border: 1px solid rgba(200,135,42,0.3); }
+  .tag-b { background: rgba(74,155,181,0.2); color: #6abbd5; border: 1px solid rgba(74,155,181,0.3); }
+  .tag-c { background: rgba(159,215,122,0.2); color: #9fd77a; border: 1px solid rgba(159,215,122,0.3); }
+  .tag-d { background: rgba(158,76,30,0.2); color: #c87050; border: 1px solid rgba(158,76,30,0.3); }
+
+  .topic-body { padding: 1.2rem 1.5rem 1.5rem; }
+  .topic-points { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .topic-points li { font-size: 0.85rem; color: rgba(245,240,232,0.7); padding-left: 1rem; position: relative; line-height: 1.5; }
+  .topic-points li::before { content: '•'; position: absolute; left: 0; color: var(--fern); }
+
+  /* ACCORDION */
+  .accordion { display: flex; flex-direction: column; gap: 0.8rem; }
+
+  .acc-item {
+    background: rgba(26,58,42,0.5);
+    border: 1px solid rgba(106,171,122,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .acc-header { padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: background 0.2s; user-select: none; }
+  .acc-header:hover { background: rgba(45,90,61,0.3); }
+  .acc-title { font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 0.8rem; }
+  .acc-icon { font-size: 1.2rem; }
+  .acc-arrow { width: 20px; height: 20px; border-right: 2px solid var(--fern); border-bottom: 2px solid var(--fern); transform: rotate(45deg); transition: transform 0.3s; flex-shrink: 0; }
+  .acc-item.open .acc-arrow { transform: rotate(-135deg); }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .acc-item.open .acc-body { max-height: 2000px; }
+  .acc-content { padding: 0 1.5rem 1.5rem; font-size: 0.87rem; color: rgba(245,240,232,0.72); line-height: 1.7; }
+  .acc-content h4 { color: var(--lime); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; margin: 1rem 0 0.5rem; }
+  .acc-content ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .acc-content ul li::before { content: '→ '; color: var(--fern); }
+  .acc-content p + p { margin-top: 0.6rem; }
+
+  .highlight-box {
+    background: rgba(106,171,122,0.1);
+    border-left: 3px solid var(--fern);
+    border-radius: 0 6px 6px 0;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.83rem;
+  }
+
+  .amber-box {
+    background: rgba(200,135,42,0.1);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 6px 6px 0;
+    padding: 0.8rem 1rem;
+    margin: 0.8rem 0;
+    font-size: 0.83rem;
+  }
+
+  /* INDIVIDUALS */
+  .individuals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+
+  .person-card {
+    background: rgba(26,58,42,0.5);
+    border: 1px solid rgba(106,171,122,0.2);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+  }
+  .person-card:hover { border-color: rgba(106,171,122,0.4); transform: translateY(-3px); }
+
+  .person-avatar { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--moss), var(--dusk)); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem; }
+  .person-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .person-role { font-size: 0.75rem; color: var(--lime); font-family: 'DM Mono', monospace; margin-bottom: 0.8rem; letter-spacing: 0.5px; }
+  .person-bio { font-size: 0.84rem; color: rgba(245,240,232,0.65); line-height: 1.65; margin-bottom: 1rem; }
+  .person-key-points { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .person-key-points li { font-size: 0.79rem; color: rgba(245,240,232,0.6); padding-left: 1rem; position: relative; }
+  .person-key-points li::before { content: '◆'; position: absolute; left: 0; color: var(--amber); font-size: 0.5rem; top: 0.3rem; }
+
+  /* QUIZ */
+  .quiz-container { background: rgba(26,58,42,0.5); border: 1px solid rgba(106,171,122,0.2); border-radius: 16px; padding: 2.5rem; max-width: 800px; margin: 0 auto; }
+  .quiz-progress { display: flex; gap: 0.4rem; margin-bottom: 2rem; }
+  .quiz-dot { flex: 1; height: 4px; background: rgba(106,171,122,0.2); border-radius: 2px; transition: background 0.3s; }
+  .quiz-dot.done { background: var(--lime); }
+  .quiz-dot.active { background: var(--fern); }
+  .quiz-q { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.5rem; line-height: 1.4; }
+  .quiz-criteria { font-size: 0.75rem; color: rgba(245,240,232,0.4); font-family: 'DM Mono', monospace; margin-bottom: 2rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+  .quiz-option { background: rgba(45,90,61,0.3); border: 1px solid rgba(106,171,122,0.2); border-radius: 8px; padding: 0.9rem 1.2rem; cursor: pointer; font-size: 0.9rem; text-align: left; color: var(--cream); transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+  .quiz-option:hover:not(:disabled) { background: rgba(45,90,61,0.6); border-color: rgba(106,171,122,0.4); }
+  .quiz-option.correct { background: rgba(106,171,122,0.25); border-color: var(--fern); color: var(--lime); }
+  .quiz-option.wrong { background: rgba(158,76,30,0.2); border-color: rgba(158,76,30,0.5); color: #c87050; }
+  .quiz-option:disabled { cursor: default; }
+  .quiz-feedback { padding: 1rem; border-radius: 8px; font-size: 0.87rem; line-height: 1.6; margin-bottom: 1.5rem; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: rgba(106,171,122,0.15); border: 1px solid rgba(106,171,122,0.3); }
+  .quiz-feedback.wrong { background: rgba(158,76,30,0.1); border: 1px solid rgba(158,76,30,0.2); }
+  .quiz-btn { background: var(--lime); color: var(--forest); border: none; padding: 0.8rem 2rem; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
+  .quiz-btn:hover { background: var(--fern); color: var(--cream); }
+  .quiz-btn:disabled { opacity: 0.4; cursor: default; }
+  .quiz-score { text-align: center; padding: 2rem; }
+  .score-num { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: var(--lime); }
+  .score-label { color: rgba(245,240,232,0.6); margin-bottom: 1.5rem; }
+
+  /* KEY TERMS */
+  .terms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+  .term-card { background: rgba(26,58,42,0.5); border: 1px solid rgba(106,171,122,0.15); border-radius: 10px; padding: 1.2rem; cursor: pointer; transition: all 0.3s; position: relative; min-height: 100px; }
+  .term-card:hover { border-color: rgba(106,171,122,0.4); }
+  .term-back { display: none; }
+  .term-card.flipped .term-front { display: none; }
+  .term-card.flipped .term-back { display: block; }
+  .term-card.flipped { background: rgba(45,90,61,0.4); border-color: rgba(106,171,122,0.35); }
+  .term-word { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .term-hint { font-size: 0.75rem; color: rgba(245,240,232,0.4); font-family: 'DM Mono', monospace; }
+  .term-def { font-size: 0.83rem; color: rgba(245,240,232,0.75); line-height: 1.55; }
+  .flip-hint { font-size: 0.7rem; color: rgba(106,171,122,0.5); margin-top: 0.5rem; font-family: 'DM Mono', monospace; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(106,171,122,0.2); padding-bottom: 0; flex-wrap: wrap; }
+  .tab-btn { background: none; border: none; color: rgba(245,240,232,0.5); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500; padding: 0.7rem 1.1rem; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; margin-bottom: -1px; }
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active { color: var(--lime); border-bottom-color: var(--lime); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* BIOMES */
+  .biome-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .biome-card { border-radius: 14px; padding: 2rem; border: 1px solid rgba(106,171,122,0.2); }
+  .biome-tropical { background: linear-gradient(160deg, rgba(26,90,40,0.5), rgba(45,106,30,0.3)); }
+  .biome-tundra { background: linear-gradient(160deg, rgba(45,106,127,0.3), rgba(26,58,90,0.4)); }
+  .biome-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .biome-tag { font-size: 0.72rem; color: var(--lime); font-family: 'DM Mono', monospace; margin-bottom: 1.2rem; }
+  .biome-facts { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .biome-facts li { font-size: 0.84rem; color: rgba(245,240,232,0.72); display: flex; gap: 0.6rem; }
+  .biome-facts li span:first-child { color: var(--lime); flex-shrink: 0; font-weight: 600; min-width: 14px; }
+
+  /* COMPARE TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .compare-table th { padding: 0.8rem 1.2rem; text-align: left; font-size: 0.75rem; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 1px; color: var(--lime); border-bottom: 1px solid rgba(106,171,122,0.3); }
+  .compare-table td { padding: 0.9rem 1.2rem; border-bottom: 1px solid rgba(106,171,122,0.1); color: rgba(245,240,232,0.75); vertical-align: top; line-height: 1.5; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: rgba(45,90,61,0.2); }
+  .compare-table td:first-child { font-weight: 600; color: var(--cream); white-space: nowrap; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--fern), transparent); }
+  .timeline-item { position: relative; padding-bottom: 2rem; }
+  .timeline-dot { position: absolute; left: -1.65rem; top: 0.3rem; width: 10px; height: 10px; border-radius: 50%; background: var(--lime); border: 2px solid var(--forest); }
+  .timeline-year { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--amber); margin-bottom: 0.3rem; }
+  .timeline-title { font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+  .timeline-desc { font-size: 0.84rem; color: rgba(245,240,232,0.65); line-height: 1.6; }
+
+  /* SOLUTIONS GRID */
+  .solutions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .solution-card {
+    border-radius: 12px;
+    padding: 1.6rem;
+    border: 1px solid rgba(106,171,122,0.2);
+    background: rgba(26,58,42,0.5);
+    transition: all 0.3s;
+  }
+  .solution-card:hover { transform: translateY(-3px); border-color: rgba(106,171,122,0.4); }
+  .solution-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .solution-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--cream); }
+  .solution-scale {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    margin-bottom: 0.8rem;
+    background: rgba(159,215,122,0.15);
+    color: var(--lime);
+    border: 1px solid rgba(159,215,122,0.3);
+  }
+  .solution-desc { font-size: 0.83rem; color: rgba(245,240,232,0.65); line-height: 1.6; }
+  .solution-examples { margin-top: 0.8rem; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+  .solution-examples li { font-size: 0.78rem; color: rgba(245,240,232,0.55); padding-left: 0.9rem; position: relative; }
+  .solution-examples li::before { content: '✓'; position: absolute; left: 0; color: var(--fern); font-size: 0.7rem; }
+
+  /* INDIGENOUS SECTION */
+  .indigenous-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+  .i-card { border-radius: 14px; padding: 1.8rem; border: 1px solid rgba(106,171,122,0.2); }
+  .i-card-indigenous { background: linear-gradient(160deg, rgba(200,135,42,0.15), rgba(26,58,42,0.4)); border-color: rgba(200,135,42,0.3); }
+  .i-card-modern { background: linear-gradient(160deg, rgba(74,155,181,0.15), rgba(26,58,42,0.4)); border-color: rgba(74,155,181,0.3); }
+  .i-card-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .i-card-subtitle { font-size: 0.72rem; font-family: 'DM Mono', monospace; margin-bottom: 1rem; }
+  .i-card-indigenous .i-card-subtitle { color: var(--amber); }
+  .i-card-modern .i-card-subtitle { color: var(--sky); }
+  .i-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .i-list li { font-size: 0.84rem; color: rgba(245,240,232,0.72); padding-left: 1rem; position: relative; line-height: 1.5; }
+  .i-list li::before { content: '•'; position: absolute; left: 0; color: var(--fern); }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid rgba(106,171,122,0.1); font-size: 0.82rem; color: rgba(245,240,232,0.35); }
+  footer strong { color: var(--lime); }
+
+  /* SDG grid */
+  .sdg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+  .sdg-card { border-radius: 8px; padding: 1rem; border: 1px solid rgba(106,171,122,0.2); background: rgba(26,58,42,0.5); }
+  .sdg-num { font-family: 'DM Mono', monospace; font-size: 1.5rem; font-weight: 700; color: var(--lime); margin-bottom: 0.2rem; }
+  .sdg-name { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.4rem; }
+  .sdg-link { font-size: 0.76rem; color: rgba(245,240,232,0.55); line-height: 1.4; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes bounce { 0%, 100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(4px); } }
+
+  @media (max-width: 768px) {
+    .biome-compare, .indigenous-compare { grid-template-columns: 1fr; }
+    nav { padding: 0.8rem 1rem; }
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.5rem; }
+    section { padding: 3rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">Earth<span>Wise</span></div>
+  <ul class="nav-links">
+    <li><a href="#criteria">Criteria</a></li>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#sdgs">SDGs</a></li>
+    <li><a href="#energy">Energy</a></li>
+    <li><a href="#cities">Cities</a></li>
+    <li><a href="#indigenous">Indigenous</a></li>
+    <li><a href="#agreements">Agreements</a></li>
+    <li><a href="#biomes">Biomes</a></li>
+    <li><a href="#case-studies">Case Studies</a></li>
+    <li><a href="#individuals">Individuals</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#terms">Terms</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">MYP Year 5 · Individuals & Societies</div>
+  <h1>Sustainability &<br><em>Resource Management</em></h1>
+  <p class="hero-sub">Your complete end-of-year revision hub. Explore every topic, test yourself, and go into your assessment with confidence across all four criteria.</p>
+  <div class="criteria-row">
+    <div class="crit-pill"><strong>A</strong> Knowing & Understanding</div>
+    <div class="crit-pill"><strong>B</strong> Investigating</div>
+    <div class="crit-pill"><strong>C</strong> Communicating</div>
+    <div class="crit-pill"><strong>D</strong> Thinking Critically</div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</div>
+
+<!-- CRITERIA -->
+<div class="divider"></div>
+<section id="criteria">
+  <div class="section-label">Assessment Framework</div>
+  <h2 class="section-title">Understanding the Four Criteria</h2>
+  <p class="section-intro">Your assessment is marked across these four criteria. Understanding what each demands helps you write stronger, more targeted responses.</p>
+  <div class="criteria-grid">
+    <div class="crit-card">
+      <div class="crit-letter">A</div>
+      <div class="crit-name">Knowing & Understanding</div>
+      <div class="crit-desc">Demonstrate knowledge of sustainability concepts, terminology, and content. Use accurate subject-specific language in your responses.</div>
+      <div class="crit-skills">
+        <div class="skill-item">Define key terms precisely (e.g. TEK, NDCs, tipping point)</div>
+        <div class="skill-item">Explain concepts using specific examples</div>
+        <div class="skill-item">Demonstrate understanding of cause and effect</div>
+        <div class="skill-item">Use correct I&S vocabulary throughout</div>
+        <div class="skill-item">Connect ideas to the three pillars of sustainability</div>
+      </div>
+    </div>
+    <div class="crit-card">
+      <div class="crit-letter">B</div>
+      <div class="crit-name">Investigating</div>
+      <div class="crit-desc">Formulate research questions, gather and evaluate sources, and use evidence effectively to support arguments.</div>
+      <div class="crit-skills">
+        <div class="skill-item">Select and cite relevant case study evidence</div>
+        <div class="skill-item">Evaluate reliability and bias of sources</div>
+        <div class="skill-item">Interpret data, statistics, and maps</div>
+        <div class="skill-item">Distinguish between fact and opinion</div>
+        <div class="skill-item">Use specific figures (dates, percentages, quantities)</div>
+      </div>
+    </div>
+    <div class="crit-card">
+      <div class="crit-letter">C</div>
+      <div class="crit-name">Communicating</div>
+      <div class="crit-desc">Structure and present arguments clearly using appropriate formats, referencing, and organisation.</div>
+      <div class="crit-skills">
+        <div class="skill-item">Organise ideas logically with clear paragraphs</div>
+        <div class="skill-item">Use disciplinary conventions (PEEL structure)</div>
+        <div class="skill-item">Adapt format to purpose (essay, report, table)</div>
+        <div class="skill-item">Reference sources accurately</div>
+        <div class="skill-item">Use maps, diagrams, or data appropriately</div>
+      </div>
+    </div>
+    <div class="crit-card">
+      <div class="crit-letter">D</div>
+      <div class="crit-name">Thinking Critically</div>
+      <div class="crit-desc">Analyse and evaluate issues from multiple perspectives. Reflect on how evidence supports or challenges conclusions.</div>
+      <div class="crit-skills">
+        <div class="skill-item">Compare different stakeholder viewpoints</div>
+        <div class="skill-item">Evaluate solutions and their trade-offs</div>
+        <div class="skill-item">Question assumptions, bias, and limitations</div>
+        <div class="skill-item">Synthesise ideas into a nuanced judgement</div>
+        <div class="skill-item">Use "while/however/nevertheless" to show balance</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS OVERVIEW -->
+<div class="divider"></div>
+<section id="topics">
+  <div class="section-label">Content Overview</div>
+  <h2 class="section-title">Unit Topics at a Glance</h2>
+  <p class="section-intro">This unit covers seven major topic areas. Each one is expanded in detail in the sections below. Use this as a quick-reference overview before your assessment.</p>
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">🌍</div>
+        <div>
+          <div class="topic-title">Sustainability & the SDGs</div>
+          <div class="topic-criteria-tags"><span class="tag tag-a">A</span><span class="tag tag-b">B</span><span class="tag tag-d">D</span></div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <ul class="topic-points">
+          <li>The 3 pillars: Environmental, Economic, Social sustainability</li>
+          <li>Brundtland Definition (1987) — meeting present needs without compromising the future</li>
+          <li>SDG 7 (Clean Energy), 11 (Sustainable Cities), 13 (Climate Action), 15 (Life on Land)</li>
+          <li>How SDGs interconnect and create co-benefits</li>
+          <li>Measuring progress: indicators, indices, and data literacy</li>
+          <li>Tensions between different SDGs (e.g. growth vs. environment)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">⚡</div>
+        <div>
+          <div class="topic-title">Clean Energy & Innovation</div>
+          <div class="topic-criteria-tags"><span class="tag tag-a">A</span><span class="tag tag-c">C</span><span class="tag tag-d">D</span></div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <ul class="topic-points">
+          <li>Solar, wind, hydroelectric, geothermal energy — how each works</li>
+          <li>Energy transition: fossil fuels → renewables timeline</li>
+          <li>Germany's Energiewende — national energy transition policy</li>
+          <li>India's National Solar Mission — solar expansion in developing world</li>
+          <li>Trade-offs: land use, battery mining, grid reliability, equity</li>
+          <li>The Jevons Paradox — efficiency doesn't always reduce consumption</li>
+        </ul>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">🏙️</div>
+        <div>
+          <div class="topic-title">Sustainable Cities & Innovation</div>
+          <div class="topic-criteria-tags"><span class="tag tag-a">A</span><span class="tag tag-b">B</span><span class="tag tag-d">D</span></div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <ul class="topic-points">
+          <li>Urban sustainability: green spaces, public transport, density, zoning</li>
+          <li>Copenhagen — cycling infrastructure, carbon-neutral city target</li>
+          <li>Masdar City, UAE — planned zero-carbon eco-city</li>
+          <li>Curitiba, Brazil — bus rapid transit innovation</li>
+          <li>Smart cities: sensors, AI, real-time data for efficiency</li>
+          <li>Challenges: sprawl, informal settlements, inequality</li>
+        </ul>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">🤝</div>
+        <div>
+          <div class="topic-title">Technology, Innovation & Sustainability</div>
+          <div class="topic-criteria-tags"><span class="tag tag-a">A</span><span class="tag tag-c">C</span><span class="tag tag-d">D</span></div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <ul class="topic-points">
+          <li>Can technology alone solve sustainability problems? — the debate</li>
+          <li>Innovation ecosystems: startups, government policy, universities</li>
+          <li>Precision agriculture, vertical farming, lab-grown meat</li>
+          <li>AI for climate modelling and deforestation tracking</li>
+          <li>Technology access inequality — Global North vs. South</li>
+          <li>Greenwashing vs. genuine innovation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">🌿</div>
+        <div>
+          <div class="topic-title">Indigenous vs. Modern Resource Management</div>
+          <div class="topic-criteria-tags"><span class="tag tag-a">A</span><span class="tag tag-b">B</span><span class="tag tag-d">D</span></div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <ul class="topic-points">
+          <li>Traditional Ecological Knowledge (TEK) — oral traditions, seasonal harvesting</li>
+          <li>Aboriginal fire management (Australia), Inuit seal hunting practices</li>
+          <li>Māori concept of Kaitiakitanga (guardianship of nature)</li>
+          <li>Modern: regulation, quotas, protected areas, GIS monitoring</li>
+          <li>Tensions: land rights, cultural erasure, whose knowledge counts?</li>
+          <li>Co-management successes: Gwaii Haanas (Canada)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header">
+        <div class="topic-icon">⚠️</div>
+        <div>
+          <div class="topic-title">Doomed Societies & Collapse</div>
+          <div class="topic-criteria-tags"><span class="tag tag-a">A</span><span class="tag tag-b">B</span><span class="tag tag-d">D</span></div>
+        </div>
+      </div>
+      <div class="topic-body">
+        <ul class="topic-points">
+          <li>Jared Diamond's "Collapse" — five factor framework</li>
+          <li>Easter Island (Rapa Nui): deforestation and resource depletion</li>
+          <li>Norse Greenland: climate change and refusal to adapt</li>
+          <li>Maya collapse: drought, deforestation, political fragmentation</li>
+          <li>Key lesson: adaptability and cultural flexibility matter most</li>
+          <li>Applying collapse theory to modern societies</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SDGs -->
+<div class="divider"></div>
+<section id="sdgs">
+  <div class="section-label">UN Agenda 2030</div>
+  <h2 class="section-title">Sustainable Development Goals</h2>
+  <p class="section-intro">The 17 SDGs were adopted by all 193 UN member states in 2015 as a shared blueprint for peace and prosperity. You must understand the goals most relevant to this unit — and be able to show how they connect.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this, 'sdg-overview')">Key SDGs for This Unit</button>
+    <button class="tab-btn" onclick="switchTab(this, 'sdg-pillars')">The 3 Pillars</button>
+    <button class="tab-btn" onclick="switchTab(this, 'sdg-tensions')">Tensions & Trade-offs</button>
+  </div>
+
+  <div id="sdg-overview" class="tab-content active">
+    <div class="sdg-grid">
+      <div class="sdg-card">
+        <div class="sdg-num">SDG 2</div>
+        <div class="sdg-name">Zero Hunger</div>
+        <div class="sdg-link">Linked to: sustainable agriculture, over-extraction of soil and water, indigenous farming knowledge (Vandana Shiva)</div>
+      </div>
+      <div class="sdg-card">
+        <div class="sdg-num">SDG 6</div>
+        <div class="sdg-name">Clean Water & Sanitation</div>
+        <div class="sdg-link">Linked to: Aral Sea collapse, Ogallala Aquifer depletion, freshwater resource management</div>
+      </div>
+      <div class="sdg-card">
+        <div class="sdg-num">SDG 7</div>
+        <div class="sdg-name">Affordable & Clean Energy</div>
+        <div class="sdg-link">Linked to: Energiewende, India's Solar Mission, the energy transition, lithium mining trade-offs</div>
+      </div>
+      <div class="sdg-card">
+        <div class="sdg-num">SDG 11</div>
+        <div class="sdg-name">Sustainable Cities</div>
+        <div class="sdg-link">Linked to: Copenhagen, Masdar City, Curitiba, smart city technology, urban inequality</div>
+      </div>
+      <div class="sdg-card">
+        <div class="sdg-num">SDG 13</div>
+        <div class="sdg-name">Climate Action</div>
+        <div class="sdg-link">Linked to: Paris Agreement, Kyoto Protocol, NDCs, Greta Thunberg, tipping points</div>
+      </div>
+      <div class="sdg-card">
+        <div class="sdg-num">SDG 14</div>
+        <div class="sdg-name">Life Below Water</div>
+        <div class="sdg-link">Linked to: Grand Banks cod collapse, commercial whaling (IWC), ocean governance</div>
+      </div>
+      <div class="sdg-card">
+        <div class="sdg-num">SDG 15</div>
+        <div class="sdg-name">Life on Land</div>
+        <div class="sdg-link">Linked to: Amazon deforestation, tropical rainforest biome, REDD+, Green Belt Movement (Maathai)</div>
+      </div>
+      <div class="sdg-card">
+        <div class="sdg-num">SDG 17</div>
+        <div class="sdg-name">Partnerships for Goals</div>
+        <div class="sdg-link">Linked to: international agreements, North-South technology transfer, climate finance commitments</div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:1.5rem;">
+      <strong>Assessment tip (Criterion A):</strong> Don't just name the SDG — explain HOW your case study connects to it, and WHY achieving that goal matters for long-term sustainability.
+    </div>
+  </div>
+
+  <div id="sdg-pillars" class="tab-content">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;">
+      <div class="solution-card" style="border-color:rgba(106,171,122,0.4);">
+        <div class="solution-icon">🌿</div>
+        <div class="solution-title">Environmental Pillar</div>
+        <div class="solution-desc">Protecting ecosystems, biodiversity, and natural systems. Managing resources within planetary boundaries so that future generations can use them.</div>
+        <ul class="solution-examples">
+          <li>Reducing greenhouse gas emissions</li>
+          <li>Protecting rainforests and oceans</li>
+          <li>Preventing species extinction</li>
+          <li>Managing freshwater sustainably</li>
+        </ul>
+      </div>
+      <div class="solution-card" style="border-color:rgba(200,135,42,0.4);">
+        <div class="solution-icon">💰</div>
+        <div class="solution-title">Economic Pillar</div>
+        <div class="solution-desc">Ensuring economic systems can function long-term without destroying the natural or social capital they depend on. Inclusive growth that lifts people out of poverty.</div>
+        <ul class="solution-examples">
+          <li>Green jobs and circular economy</li>
+          <li>Sustainable supply chains</li>
+          <li>Carbon pricing and incentives</li>
+          <li>Climate finance for developing nations</li>
+        </ul>
+      </div>
+      <div class="solution-card" style="border-color:rgba(74,155,181,0.4);">
+        <div class="solution-icon">🤝</div>
+        <div class="solution-title">Social Pillar</div>
+        <div class="solution-desc">Ensuring equity, justice, and human wellbeing. Sustainability cannot be achieved if it displaces or harms communities — especially indigenous peoples and the global poor.</div>
+        <ul class="solution-examples">
+          <li>Indigenous land rights</li>
+          <li>Climate justice for vulnerable nations</li>
+          <li>Access to clean water and energy</li>
+          <li>Community consent in resource decisions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="amber-box" style="margin-top:1.5rem;">
+      <strong>Key idea:</strong> True sustainability requires ALL THREE pillars to be met simultaneously. A solution that is environmentally sound but socially unjust (e.g. dam displacing communities) or economically unsustainable is not truly sustainable.
+    </div>
+  </div>
+
+  <div id="sdg-tensions" class="tab-content">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">⚡</span> SDG 7 vs. SDG 15: Clean Energy vs. Life on Land</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>Lithium mining for EV batteries (SDG 7) destroys fragile ecosystems in the Atacama Desert and threatens indigenous communities (conflicting with SDG 15 and SDG 10). Large-scale solar farms can displace habitats. Wind turbines can kill birds and bats.</p>
+            <div class="highlight-box">Criterion D question: "Can clean energy ever be truly clean?" Use the Atacama lithium case as evidence. Acknowledge the paradox and evaluate whether the long-term climate benefits outweigh the short-term ecological costs.</div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🌾</span> SDG 2 vs. SDG 6: Food Security vs. Water</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>Industrial agriculture (needed to feed a growing population — SDG 2) is the world's largest user of freshwater, contributing to the depletion of aquifers like the Ogallala (threatening SDG 6). The Aral Sea was drained precisely to grow cotton for food and fibre.</p>
+            <div class="highlight-box">This shows how achieving one SDG can undermine another — a key insight for Criterion D balanced evaluation.</div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🌍</span> SDG 8 vs. SDG 13: Economic Growth vs. Climate Action</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>The tension between economic growth (SDG 8) and climate action (SDG 13) is the central dilemma of sustainability. Developing nations argue they have the right to industrialise as developed nations did — the "common but differentiated responsibilities" principle in climate law addresses this but does not fully resolve it.</p>
+            <div class="highlight-box">The Kyoto Protocol tried to resolve this by only requiring developed nations to cut emissions. Paris tried a universal approach. Neither has fully solved the tension. Use this for Criterion D evaluation of international agreements.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLEAN ENERGY -->
+<div class="divider"></div>
+<section id="energy">
+  <div class="section-label">Topic Deep Dive</div>
+  <h2 class="section-title">Clean Energy & Innovation</h2>
+  <p class="section-intro">The global shift from fossil fuels to renewables is one of the defining technological transitions of our era. You need to understand how different energy sources work, the policy driving change, and the real trade-offs involved.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this, 'energy-sources')">Energy Sources</button>
+    <button class="tab-btn" onclick="switchTab(this, 'energy-cases')">Country Case Studies</button>
+    <button class="tab-btn" onclick="switchTab(this, 'energy-tradeoffs')">Trade-offs & Paradoxes</button>
+  </div>
+
+  <div id="energy-sources" class="tab-content active">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">☀️</span> Solar Energy</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>Photovoltaic (PV) cells convert sunlight directly into electricity. Concentrated Solar Power (CSP) uses mirrors to focus sunlight to heat water and drive turbines.</p>
+            <h4>Key Facts</h4>
+            <ul>
+              <li>Solar is now the cheapest electricity in history — costs fell 90% in the last decade (IEA)</li>
+              <li>China installs more solar than the rest of the world combined</li>
+              <li>Intermittency problem: no sun at night or in cloudy weather — requires battery storage or grid backup</li>
+              <li>Manufacturing solar panels requires mining silicon, silver, and rare metals — environmental cost</li>
+              <li>India's National Solar Mission: target 500 GW renewable by 2030</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">💨</span> Wind Energy</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>Wind turbines convert kinetic energy from moving air into electricity. Offshore wind turbines are larger and more powerful than onshore due to stronger, more consistent winds.</p>
+            <h4>Key Facts</h4>
+            <ul>
+              <li>Denmark generates over 50% of its electricity from wind — world leader</li>
+              <li>Offshore wind (e.g. UK's Dogger Bank) can power millions of homes</li>
+              <li>Bird and bat mortality is a genuine concern — turbine placement matters</li>
+              <li>Wind turbine blades are difficult to recycle — emerging challenge</li>
+              <li>Job creation: wind sector employs 1.2 million people globally (IRENA)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">💧</span> Hydroelectric, Geothermal & Other Renewables</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>Hydroelectric Power</h4>
+            <ul>
+              <li>World's largest source of renewable electricity — generates ~16% of global electricity</li>
+              <li>Dams flood valleys, displace communities (Narmada River, Three Gorges Dam)</li>
+              <li>Disrupts fish migration and river ecosystems</li>
+              <li>Norway and Canada generate almost all electricity from hydro</li>
+            </ul>
+            <h4>Geothermal Energy</h4>
+            <ul>
+              <li>Heat from the Earth's core used for electricity and heating</li>
+              <li>Iceland generates ~66% of energy from geothermal — almost entirely renewable</li>
+              <li>Limited to geologically active areas (volcanoes, tectonic boundaries)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="energy-cases" class="tab-content">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🇩🇪</span> Germany's Energiewende (Energy Transition)</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>Germany's Energiewende (launched 2010, accelerated after Fukushima 2011) is the world's most ambitious national energy transition — a legal commitment to phase out both nuclear and fossil fuels and replace them with renewables.</p>
+            <h4>Key Facts</h4>
+            <ul>
+              <li>Renewables now supply ~50% of Germany's electricity (2023)</li>
+              <li>Last nuclear plant shut down April 2023 — controversial decision</li>
+              <li>Cost: Germans pay some of the highest electricity prices in Europe</li>
+              <li>Coal phase-out by 2038 — slower than many wanted</li>
+              <li>Challenge: grid reliability on windless, cloudy days</li>
+            </ul>
+            <h4>Critical Evaluation (Criterion D)</h4>
+            <ul>
+              <li>Success: massive renewable deployment and green jobs</li>
+              <li>Failure: electricity prices high, emissions slower to fall than hoped</li>
+              <li>Lesson: energy transition requires whole-system thinking, not just adding renewables</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🇮🇳</span> India's National Solar Mission</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>India launched its National Solar Mission in 2010, originally targeting 20 GW by 2022. The target was raised to 100 GW, and India has now become one of the world's top solar producers.</p>
+            <h4>Key Facts</h4>
+            <ul>
+              <li>India installed 42 GW of solar in 2023 alone — one of world's fastest growing</li>
+              <li>Jawaharlal Nehru National Solar Mission: solar power for rural energy access</li>
+              <li>Paradox: India is also massively expanding coal production to meet energy demand</li>
+              <li>Solar panels require land — competition with agriculture in rural areas</li>
+              <li>International Solar Alliance (ISA): India co-founded to support solar in developing world</li>
+            </ul>
+            <div class="highlight-box">This case illustrates the tension between development (SDG 8) and climate action (SDG 13) — a classic Criterion D trade-off question.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="energy-tradeoffs" class="tab-content">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">⚖️</span> The Jevons Paradox — Does Efficiency Help?</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>William Stanley Jevons (1865) observed that as steam engines became more efficient, coal consumption in Britain <em>increased</em> — not decreased. Why? Because efficiency makes resources cheaper to use, so people use more of them.</p>
+            <h4>Modern Examples</h4>
+            <ul>
+              <li>Fuel-efficient cars → people drive more, buy bigger cars</li>
+              <li>LED bulbs → offices leave lights on longer</li>
+              <li>More efficient data centres → explosion in data consumption</li>
+              <li>Cheaper flights → more people fly more often</li>
+            </ul>
+            <div class="amber-box"><strong>Assessment implication:</strong> The Jevons Paradox is a powerful Criterion D argument. It suggests that technological solutions alone are insufficient without changes in behaviour and policy. You can use it to evaluate the limits of green technology.</div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🔋</span> Battery Mining & Green Energy Trade-offs</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>The clean energy transition requires enormous quantities of metals: lithium, cobalt, nickel, and rare earth elements. Mining these creates its own environmental and social problems — a fundamental sustainability paradox.</p>
+            <h4>Key Issues</h4>
+            <ul>
+              <li>Cobalt: 70% mined in DR Congo under dangerous conditions, including child labour</li>
+              <li>Lithium: Atacama Desert brine extraction depletes water, harms indigenous communities</li>
+              <li>Nickel smelting in Indonesia causes severe air and water pollution</li>
+              <li>Battery recycling is still inefficient — most batteries end up in landfill</li>
+            </ul>
+            <div class="highlight-box">Question to evaluate: "Is the clean energy transition truly clean?" Use specific evidence from the Atacama and cobalt cases. A strong Criterion D response would acknowledge the long-term climate benefits while recognising the immediate local costs — and suggest how supply chain reform and recycling could reduce these impacts.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABLE CITIES -->
+<div class="divider"></div>
+<section id="cities">
+  <div class="section-label">Topic Deep Dive</div>
+  <h2 class="section-title">Sustainable Cities & Innovation</h2>
+  <p class="section-intro">More than half the world's population now lives in cities — a figure expected to reach 70% by 2050. Urban areas account for ~70% of global CO₂ emissions, making sustainable city design one of the most urgent challenges of our time.</p>
+
+  <div class="accordion">
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-title"><span class="acc-icon">🚲</span> Copenhagen, Denmark — Cycling & Carbon Neutrality</div>
+        <div class="acc-arrow"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <h4>What Makes It Sustainable?</h4>
+          <ul>
+            <li>62% of residents cycle to work or school every day — world's highest rate</li>
+            <li>390km of dedicated cycle lanes — a political choice made in the 1970s oil crisis</li>
+            <li>Target: carbon neutral by 2025 (one of the world's most ambitious targets)</li>
+            <li>District heating: 98% of homes heated by waste heat from power plants</li>
+            <li>Wind energy supplies ~50% of Denmark's electricity</li>
+            <li>Waste-to-energy plants (some with ski slopes on the roof)</li>
+          </ul>
+          <h4>Lessons</h4>
+          <ul>
+            <li>Sustainable cities require long-term political commitment, not just technology</li>
+            <li>Infrastructure shapes behaviour — design matters</li>
+            <li>Copenhagen is relatively wealthy — affordability and replicability are questions</li>
+          </ul>
+          <div class="highlight-box">Criterion D question: "Can Copenhagen's model be replicated in cities like Mumbai or Lagos?" Evaluate the role of wealth, geography, and political will.</div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-title"><span class="acc-icon">🏗️</span> Masdar City, UAE — Planned Eco-City</div>
+        <div class="acc-arrow"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <h4>What Is It?</h4>
+          <p>A planned carbon-neutral city near Abu Dhabi, begun in 2008, designed to be powered 100% by renewables with zero waste and zero cars. It was supposed to house 50,000 residents by 2016.</p>
+          <h4>Reality Check</h4>
+          <ul>
+            <li>As of 2024, only ~2,000 people live there — mostly university students and researchers</li>
+            <li>Original zero-car underground transport system was scrapped as too expensive</li>
+            <li>Still powered largely by solar energy — Shams 1 solar plant is a genuine success</li>
+            <li>Refocused as a research and business hub for clean energy companies</li>
+          </ul>
+          <h4>What It Teaches Us</h4>
+          <ul>
+            <li>Top-down planned cities often fail to account for how people actually want to live</li>
+            <li>Sustainability requires social buy-in, not just technical design</li>
+            <li>The "smart city" vision is harder to achieve than promised</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-title"><span class="acc-icon">🚌</span> Curitiba, Brazil — Low-Cost Innovation</div>
+        <div class="acc-arrow"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <h4>The Innovation</h4>
+          <p>In the 1970s–80s, Curitiba developed a Bus Rapid Transit (BRT) system that functions like a metro but costs a fraction of the price — by building dedicated bus lanes and tube stations at street level.</p>
+          <h4>Key Facts</h4>
+          <ul>
+            <li>75% of Curitibans commute by bus — highest rate in Brazil</li>
+            <li>City has 52 square metres of green space per resident — well above WHO recommendation</li>
+            <li>Waste exchange programme: poor residents exchange recyclable waste for food and bus tickets</li>
+            <li>BRT has since been copied in Bogotá, Jakarta, Lagos, and dozens of other cities</li>
+          </ul>
+          <div class="highlight-box">This is a powerful case for Criterion D: it shows that sustainable cities don't require expensive technology — creative policy and political will can achieve results even on small budgets. Compare to Masdar's high-tech, high-cost failure.</div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-title"><span class="acc-icon">📡</span> Smart Cities & Technology</div>
+        <div class="acc-arrow"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <h4>What Is a Smart City?</h4>
+          <p>A smart city uses digital technology, sensors, AI, and data networks to improve efficiency and quality of life — from smart traffic lights to real-time waste management.</p>
+          <h4>Examples</h4>
+          <ul>
+            <li>Singapore: real-time traffic management, digital national identity, smart water monitoring</li>
+            <li>Barcelona: smart street lighting cuts energy use by 30%; smart irrigation in parks</li>
+            <li>Amsterdam: open data platform lets citizens and companies build sustainability apps</li>
+          </ul>
+          <h4>Critical Evaluation</h4>
+          <ul>
+            <li>Surveillance risks: who controls the data? Privacy concerns are real</li>
+            <li>Digital divide: smart cities may exclude those without smartphones or internet</li>
+            <li>Technology can optimise, but cannot fix systemic inequalities in housing and wealth</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDIGENOUS RESOURCE MANAGEMENT -->
+<div class="divider"></div>
+<section id="indigenous">
+  <div class="section-label">Traditional vs. Modern Systems</div>
+  <h2 class="section-title">Indigenous Resource Management</h2>
+  <p class="section-intro">One of the most important comparisons in this unit. Indigenous communities developed sophisticated resource management systems over thousands of years. Understanding how they work — and how they differ from modern approaches — is essential for Criteria A, B, and D.</p>
+
+  <div class="indigenous-compare">
+    <div class="i-card i-card-indigenous">
+      <div class="i-card-title">🌿 Traditional / Indigenous Systems</div>
+      <div class="i-card-subtitle">TRADITIONAL ECOLOGICAL KNOWLEDGE (TEK)</div>
+      <ul class="i-list">
+        <li>Built on generations of observation of local ecosystems — often 10,000+ years of accumulated knowledge</li>
+        <li>Knowledge passed down orally: stories, ceremonies, seasonal calendars, and practice</li>
+        <li>Holistic: humans are seen as part of nature, not separate from it</li>
+        <li>Based on reciprocity — taking only what is needed, giving back through stewardship</li>
+        <li>Highly localised and context-specific — adapted to particular ecosystems</li>
+        <li>Often regulated through cultural norms, taboos, and community governance</li>
+        <li>Resilient: indigenous peoples manage 80% of the world's remaining biodiversity on 22% of land</li>
+      </ul>
+    </div>
+    <div class="i-card i-card-modern">
+      <div class="i-card-title">🔬 Modern / Scientific Systems</div>
+      <div class="i-card-subtitle">CONTEMPORARY RESOURCE MANAGEMENT</div>
+      <ul class="i-list">
+        <li>Based on quantitative science: population surveys, catch quotas, satellite monitoring</li>
+        <li>Managed by governments, international bodies, and scientific institutions</li>
+        <li>Treats humans as managers or stewards of a separate "natural world"</li>
+        <li>Often driven by economic incentives and political cycles</li>
+        <li>Globalised: international agreements attempt to coordinate action across borders</li>
+        <li>Regulated by law: protected areas, fishing quotas, environmental impact assessments</li>
+        <li>Can be overridden by powerful economic interests (e.g. lobbying, corruption)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tabs" style="margin-top:2rem;">
+    <button class="tab-btn active" onclick="switchTab(this, 'ind-examples')">Indigenous Examples</button>
+    <button class="tab-btn" onclick="switchTab(this, 'ind-comanage')">Co-Management</button>
+    <button class="tab-btn" onclick="switchTab(this, 'ind-tensions')">Tensions & Rights</button>
+    <button class="tab-btn" onclick="switchTab(this, 'ind-criteria')">Writing for Criteria D</button>
+  </div>
+
+  <div id="ind-examples" class="tab-content active">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🔥</span> Aboriginal Fire Management — Australia</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What Is It?</h4>
+            <p>Aboriginal Australians have practised "cool burning" or "cultural burning" for at least 50,000 years — deliberately lighting small, controlled fires at the right time of year to manage the landscape.</p>
+            <h4>How It Works</h4>
+            <ul>
+              <li>Burns in the cool season (winter/spring) when fires are small and controllable</li>
+              <li>Creates a mosaic of burned and unburned areas — increases habitat diversity</li>
+              <li>Reduces fuel load, preventing catastrophic bushfires in summer</li>
+              <li>Promotes growth of food plants and improves hunting conditions</li>
+              <li>Knowledge is held by elders and transmitted through ceremony and practice</li>
+            </ul>
+            <h4>Modern Recognition</h4>
+            <ul>
+              <li>After Australia's 2019–20 "Black Summer" fires (10 million hectares burned), governments began partnering with Aboriginal rangers to reintroduce cultural burning</li>
+              <li>Victorian Aboriginal Cultural Heritage Act (2006) and similar legislation formalises recognition</li>
+              <li>Scientists now confirm the ecological effectiveness of this practice</li>
+            </ul>
+            <div class="highlight-box">Assessment use: This shows how TEK was dismissed for over 200 years, leading to catastrophic consequences. Recognition of indigenous knowledge is now understood as essential to good land management.</div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🧊</span> Inuit Seal Hunting — Arctic Canada</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>The Practice</h4>
+            <p>Inuit communities in the Canadian Arctic have hunted ringed seals for thousands of years. Seal hunting is central to Inuit culture, nutrition, and economy in regions where farming is impossible.</p>
+            <h4>Why It Is Sustainable</h4>
+            <ul>
+              <li>Hunting is selective — hunters distinguish between breeding females and surplus males</li>
+              <li>All parts of the seal are used: meat for food, blubber for fuel and warmth, skin for clothing</li>
+              <li>Cultural norms enforce respect for animals — spiritual relationships with hunted species</li>
+              <li>Population monitoring through generational observation of migration and behaviour patterns</li>
+            </ul>
+            <h4>Conflict with Modern Law</h4>
+            <ul>
+              <li>EU ban on seal products (2009) devastated Inuit economies — they were exempt in theory, but the ban destroyed market prices globally</li>
+              <li>Animal rights campaigns in the 1980s failed to distinguish between sustainable Inuit subsistence hunting and commercial seal slaughter</li>
+              <li>This is a critical example of how Western-imposed conservation can harm indigenous communities</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🌊</span> Kaitiakitanga — Māori Guardianship (New Zealand)</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>The Concept</h4>
+            <p>Kaitiakitanga is a Māori concept meaning guardianship, stewardship, and protection of the natural world — derived from the word "kaitiaki" (guardian). It is a moral and spiritual obligation to protect the environment for future generations.</p>
+            <h4>In Practice</h4>
+            <ul>
+              <li>Rāhui: temporary ban on harvesting from an area to allow recovery — similar to a marine reserve</li>
+              <li>Specific guardians (kaitiaki) appointed for rivers, forests, and coastal areas</li>
+              <li>Rivers have legal personhood in New Zealand: the Whanganui River was granted legal rights in 2017</li>
+              <li>Integrated into New Zealand's Resource Management Act (1991)</li>
+            </ul>
+            <h4>Significance</h4>
+            <ul>
+              <li>One of the first cases globally where indigenous concepts of guardianship were written into national law</li>
+              <li>The Whanganui River having legal rights is a model being studied by other countries</li>
+              <li>Shows how indigenous knowledge and modern legal systems can be integrated</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🌱</span> Chipko Movement — India (1970s)</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What Happened?</h4>
+            <p>In the Himalayan foothills of Uttarakhand, India, local communities (primarily women) began physically hugging trees to prevent loggers from cutting them down. "Chipko" means "to embrace" in Hindi.</p>
+            <h4>Why It Matters</h4>
+            <ul>
+              <li>Communities had managed these forests through traditional practices for generations</li>
+              <li>Commercial logging was destroying watersheds, causing floods and landslides downstream</li>
+              <li>Women were most affected because they gathered forest products for food, fuel, and medicine</li>
+              <li>The movement led to a government ban on green felling in Himalayan forests (1980)</li>
+            </ul>
+            <h4>Legacy</h4>
+            <ul>
+              <li>Inspired Wangari Maathai's Green Belt Movement in Kenya</li>
+              <li>Connected to Vandana Shiva's work on biodiversity and women's environmental role</li>
+              <li>Demonstrated that local communities are often the most effective environmental managers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ind-comanage" class="tab-content">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🤝</span> What Is Co-Management?</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>Co-management is a system where governments and indigenous or local communities share authority over natural resource management. Neither party has full control — decisions are made jointly.</p>
+            <h4>Key Principles</h4>
+            <ul>
+              <li>Free, Prior and Informed Consent (FPIC): indigenous people must genuinely consent to decisions affecting their lands</li>
+              <li>Recognition that TEK and scientific knowledge are complementary, not competing</li>
+              <li>Joint monitoring: indigenous rangers and scientists work together</li>
+              <li>Revenue and benefits shared with communities</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🍁</span> Gwaii Haanas — British Columbia, Canada</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>The Story</h4>
+            <p>Gwaii Haanas (formerly South Moresby) on Haida Gwaii islands is jointly managed by the Haida Nation and the Canadian Government. In the 1980s, the Haida blocked logging in a famous standoff — elders sat in front of bulldozers.</p>
+            <h4>How It Works</h4>
+            <ul>
+              <li>The Archipelago Management Board has 50/50 Haida and Canadian Government representation</li>
+              <li>Decisions require consensus — either party can veto</li>
+              <li>Haida Watchmen (traditional guardians) live in the park and monitor its health</li>
+              <li>Both Haida cultural sites AND ecological conservation are prioritised equally</li>
+            </ul>
+            <h4>Outcomes</h4>
+            <ul>
+              <li>Marine species have recovered significantly since commercial fishing was restricted</li>
+              <li>Old-growth forest preserved — some trees are 1,000 years old</li>
+              <li>Named a UNESCO World Heritage Site</li>
+              <li>Model for over 200 other co-management agreements in Canada</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🌏</span> Indigenous Land Rights & Protected Areas</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>The Evidence</h4>
+            <ul>
+              <li>Indigenous-managed lands have equal or better biodiversity outcomes than government-protected areas (Nature, 2021)</li>
+              <li>Indigenous territories cover ~22% of Earth's land surface but contain 80% of remaining biodiversity</li>
+              <li>Amazon deforestation rates are 2.5× lower inside indigenous territories than outside</li>
+              <li>The 30×30 target (protect 30% of land and oceans by 2030) increasingly recognises indigenous-managed lands as counting toward this goal</li>
+            </ul>
+            <div class="highlight-box">Criterion B evidence: These statistics from peer-reviewed science are powerful evidence that indigenous resource management is not just culturally important but environmentally effective.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ind-tensions" class="tab-content">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">⚠️</span> Land Rights & Displacement</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>One of the most serious tensions in sustainability is that conservation projects — including national parks and protected areas — have historically displaced indigenous communities from their own lands.</p>
+            <h4>Key Examples</h4>
+            <ul>
+              <li>"Fortress conservation": Africa's Serengeti National Park displaced Maasai communities</li>
+              <li>Narmada Bachao Andolan: 300,000+ Adivasi displaced by dam "for development"</li>
+              <li>Amazon mining: illegal gold mining (garimpo) invades Yanomami territory — mercury poisoning</li>
+              <li>Botswana's Kalahari: San Bushmen removed from Central Kalahari Game Reserve for tourism and diamond mining</li>
+            </ul>
+            <div class="amber-box"><strong>Criterion D:</strong> Conservation without consent is a human rights violation. Sustainable solutions must include, not exclude, indigenous peoples. Ask: who benefits? Who bears the cost?</div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🧠</span> Whose Knowledge Counts? — Epistemological Conflict</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <p>For much of the 20th century, scientific institutions dismissed TEK as "folklore" or "superstition." This is now understood to have been a catastrophic error.</p>
+            <h4>Cases Where TEK Was Proved Right</h4>
+            <ul>
+              <li>Aboriginal fire management was banned by colonial authorities — leading to catastrophic bushfires</li>
+              <li>Inuit knowledge of sea ice patterns was more accurate than early climate models</li>
+              <li>Andean farmers' potato varieties (4,000+) contain pest-resistance science is still discovering</li>
+              <li>Amazonian dark earth (terra preta) — an indigenous soil technology that modern scientists still cannot fully replicate</li>
+            </ul>
+            <h4>Growing Recognition</h4>
+            <ul>
+              <li>IPBES (Intergovernmental Science-Policy Platform on Biodiversity) now integrates TEK alongside conventional science</li>
+              <li>CBD (Convention on Biological Diversity) includes provisions for TEK protection</li>
+              <li>But: who owns indigenous knowledge? Biopiracy is a real concern</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ind-criteria" class="tab-content">
+    <div class="highlight-box" style="margin-bottom:1.5rem;">
+      <strong>How to write a strong Criterion D comparison of indigenous vs. modern resource management</strong>
+    </div>
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">✍️</span> Model Paragraph Structure</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>Argument (Point)</h4>
+            <p>Indigenous resource management systems offer advantages over modern approaches in terms of ecological effectiveness and long-term sustainability.</p>
+            <h4>Evidence</h4>
+            <p>For example, Aboriginal cultural burning in Australia has been practised for 50,000 years and creates fire-resistant landscape mosaics. After the 2019–20 Black Summer fires, scientists confirmed that areas managed with cultural burning were significantly less damaged than those managed through conventional fire suppression.</p>
+            <h4>Analysis</h4>
+            <p>This suggests that TEK can outperform modern scientific management in familiar ecological contexts, because it is built on millennia of observation that no dataset can replicate.</p>
+            <h4>Counterargument</h4>
+            <p>However, traditional systems are often localised and cannot be easily scaled to manage global resources like ocean fisheries or the atmosphere, which require international coordination and scientific monitoring.</p>
+            <h4>Conclusion</h4>
+            <p>Therefore, the most effective approach combines both — as demonstrated by the Gwaii Haanas co-management model, which integrates Haida traditional knowledge with Canadian government resources.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIMATE AGREEMENTS -->
+<div class="divider"></div>
+<section id="agreements">
+  <div class="section-label">International Agreements</div>
+  <h2 class="section-title">Paris & Kyoto: Know the Difference</h2>
+  <p class="section-intro">You must be able to compare these two major climate agreements, evaluate their effectiveness, and link them to broader sustainability goals. This is a high-frequency exam topic for all four criteria.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this, 'compare')">Side-by-Side Comparison</button>
+    <button class="tab-btn" onclick="switchTab(this, 'kyoto')">Kyoto Protocol</button>
+    <button class="tab-btn" onclick="switchTab(this, 'paris')">Paris Agreement</button>
+    <button class="tab-btn" onclick="switchTab(this, 'evaluation')">Critical Evaluation</button>
+  </div>
+
+  <div id="compare" class="tab-content active">
+    <table class="compare-table">
+      <thead><tr><th>Aspect</th><th>Kyoto Protocol</th><th>Paris Agreement</th></tr></thead>
+      <tbody>
+        <tr><td>Year Adopted</td><td>1997 (in force 2005)</td><td>2015 (in force 2016)</td></tr>
+        <tr><td>Who Must Act</td><td>Only developed (Annex I) nations</td><td>All 196 countries (universal)</td></tr>
+        <tr><td>Type of Targets</td><td>Legally binding: 5.2% below 1990 levels</td><td>NDCs — nationally determined, NOT legally binding</td></tr>
+        <tr><td>Temperature Goal</td><td>No specific temperature goal</td><td>Keep warming below 2°C; pursue 1.5°C</td></tr>
+        <tr><td>USA Involvement</td><td>Signed but never ratified by Senate</td><td>Joined → withdrew (Trump 2017) → rejoined (Biden 2021)</td></tr>
+        <tr><td>China & India</td><td>No obligations as "developing nations"</td><td>Both submit NDCs (though self-determined)</td></tr>
+        <tr><td>Carbon Markets</td><td>Clean Development Mechanism (CDM), Joint Implementation</td><td>Article 6 carbon markets, still being finalised</td></tr>
+        <tr><td>Climate Finance</td><td>Limited provisions</td><td>$100 billion/year pledge to developing nations (not always met)</td></tr>
+        <tr><td>Review Mechanism</td><td>None — fixed targets</td><td>"Ratchet mechanism": NDCs reviewed every 5 years, must increase</td></tr>
+        <tr><td>Key Principle</td><td>Common But Differentiated Responsibilities (CBDR)</td><td>Universal participation with national flexibility</td></tr>
+        <tr><td>Overall Effectiveness</td><td>Limited — major emitters not bound, USA never ratified</td><td>Stronger participation but NDCs still insufficient (tracking ~2.5°C)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="kyoto" class="tab-content">
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1992</div><div class="timeline-title">UNFCCC — Rio Earth Summit</div><div class="timeline-desc">The UN Framework Convention on Climate Change recognised the problem and established a framework for future action. No binding targets yet.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">1997</div><div class="timeline-title">Kyoto Protocol Adopted</div><div class="timeline-desc">First binding treaty requiring developed nations to cut GHG emissions by 5.2% below 1990 levels by 2012. Based on "common but differentiated responsibilities." 37 developed nations bound.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2001</div><div class="timeline-title">USA Withdraws</div><div class="timeline-desc">Bush administration rejects Kyoto, citing economic costs and the exclusion of major developing emitters like China and India.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2005</div><div class="timeline-title">Enters Into Force</div><div class="timeline-desc">Russia's ratification provides the required threshold. CDM and emissions trading begin. Carbon markets become reality but face criticism for loopholes.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2012</div><div class="timeline-title">Doha Amendment — Second Commitment Period</div><div class="timeline-desc">Extended to 2020, but Canada, Japan, and Russia withdrew. Kyoto's effective reach shrunk dramatically. Covered only ~14% of global emissions.</div></div>
+    </div>
+    <div class="amber-box" style="margin-top:1rem;">
+      <strong>Key evaluation point:</strong> Kyoto's "common but differentiated responsibilities" principle was ethically sound — wealthy nations industrialised first and caused most historical emissions. But excluding China (now the world's largest emitter) and the USA made it environmentally ineffective.
+    </div>
+  </div>
+
+  <div id="paris" class="tab-content">
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2015</div><div class="timeline-title">Paris Agreement — COP21</div><div class="timeline-desc">196 countries adopt a landmark accord. Each nation submits Nationally Determined Contributions (NDCs) — their own climate plans with self-set targets. Temperature goal: well below 2°C, pursuing 1.5°C.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2016</div><div class="timeline-title">Enters Into Force — Fastest Ever</div><div class="timeline-desc">Fastest ratification of any multilateral agreement in history. Developed nations pledged $100 billion/year in climate finance to developing nations.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2017</div><div class="timeline-title">USA Withdraws (Trump)</div><div class="timeline-desc">Formal notice given. Withdrawal took effect November 4, 2020 — the day after the US presidential election. Severely damaged global momentum and trust.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">2021</div><div class="timeline-title">Biden Rejoins + COP26 Glasgow</div><div class="timeline-desc">USA rejoins on day one of Biden's presidency. COP26 adds commitments on methane, coal phase-down, and halting deforestation. NDC ambition increased by many nations.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-year">Now</div><div class="timeline-title">Ambition Gap Remains Critical</div><div class="timeline-desc">Current NDC pledges track to approximately 2.5–3°C of warming — far above the 1.5°C target. The "ratchet" is not ratcheting fast enough. Loss and damage fund agreed at COP27 but underfunded.</div></div>
+    </div>
+    <div class="highlight-box" style="margin-top:1rem;">
+      <strong>Criterion D evaluation:</strong> Paris is more universal than Kyoto (a strength) but its voluntary NDC system lacks enforcement (a weakness). The same political flexibility that made 196 nations sign it is also why it may not deliver the required emissions cuts.
+    </div>
+  </div>
+
+  <div id="evaluation" class="tab-content">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">✅</span> Strengths of International Climate Agreements</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <ul>
+              <li>Paris achieves near-universal participation — creates political norms and accountability</li>
+              <li>"Ratchet mechanism" means NDCs must increase ambition every 5 years</li>
+              <li>Establishes climate finance framework for developing nations (SDG 17)</li>
+              <li>Kyoto created first functioning carbon markets — proof of concept</li>
+              <li>Both elevated climate change to top of global political agenda</li>
+              <li>Loss and damage fund agreed at COP27 (2022) — historic for climate justice</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">❌</span> Weaknesses & Criticisms</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <ul>
+              <li>Paris NDCs are voluntary — no legal penalty for failure to meet targets</li>
+              <li>Kyoto excluded the world's largest emitters — USA never ratified</li>
+              <li>$100 billion climate finance pledge has never been fully met</li>
+              <li>Carbon markets face issues: double-counting, additionality, fraud</li>
+              <li>Short political cycles (4–5 year elections) undermine 30-year climate commitments</li>
+              <li>"Loss and damage" fund for vulnerable nations remains grossly underfunded</li>
+              <li>Current NDCs track to 2.5–3°C — catastrophically above the 1.5°C target</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">✍️</span> Criterion D: How to Write a Critical Evaluation</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <div class="highlight-box">For Criteria D, don't describe — JUDGE. Use a clear structure: present an argument, acknowledge a counterargument, and reach a nuanced conclusion supported by evidence.</div>
+            <h4>Model Sentence Starters</h4>
+            <ul>
+              <li>"While the Paris Agreement is more inclusive than Kyoto, its lack of binding targets means that..."</li>
+              <li>"Some argue that NDCs represent progress; however, evidence shows that current pledges track to..."</li>
+              <li>"The effectiveness of both agreements can be evaluated through the lens of..."</li>
+              <li>"A key limitation of this approach is... This is significant because..."</li>
+              <li>"Overall, I would argue that... because... although it must be acknowledged that..."</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIOMES -->
+<div class="divider"></div>
+<section id="biomes">
+  <div class="section-label">Physical Geography</div>
+  <h2 class="section-title">Two Biomes to Revise</h2>
+  <p class="section-intro">Know the characteristics, threats, and sustainability connections for at least two contrasting biomes. These connect directly to your case studies and international agreements.</p>
+
+  <div class="biome-compare">
+    <div class="biome-card biome-tropical">
+      <div class="biome-name">🌳 Tropical Rainforest</div>
+      <div class="biome-tag">Amazon / Congo / Southeast Asia</div>
+      <ul class="biome-facts">
+        <li><span>📍</span><span>Found within 10° of the equator; hot (25–30°C) and wet (2,000mm+ rain/year); no dry season</span></li>
+        <li><span>🌱</span><span>World's most biodiverse biome — over 50% of Earth's species in 6% of land area; canopy, understory, and forest floor layers</span></li>
+        <li><span>💧</span><span>Hydrological importance: "flying rivers" — trees release water vapour that forms rain across the continent</span></li>
+        <li><span>🌐</span><span>Carbon sink: stores 120+ billion tonnes of carbon. Deforestation releases CO₂ and converts a sink to a source</span></li>
+        <li><span>📊</span><span>Amazon: ~17% already cleared; scientists warn of "tipping point" at 20–25% where dieback becomes self-reinforcing</span></li>
+        <li><span>⚠️</span><span>Major threats: cattle ranching, soy farming, illegal logging, gold mining (garimpo), road building</span></li>
+        <li><span>👥</span><span>Home to 400+ indigenous groups with irreplaceable Traditional Ecological Knowledge; Yanomami health crisis from mercury poisoning</span></li>
+        <li><span>✅</span><span>Solutions: REDD+ payments, indigenous land rights, FSC certification, EU Deforestation Regulation (2023), Lula's forest protection policies</span></li>
+      </ul>
+    </div>
+    <div class="biome-card biome-tundra">
+      <div class="biome-name">🧊 Arctic Tundra</div>
+      <div class="biome-tag">Northern Canada / Russia / Scandinavia / Alaska</div>
+      <ul class="biome-facts">
+        <li><span>📍</span><span>Above 60°N latitude; extreme cold (−30°C winters), very short summers (6–8 weeks above freezing), permafrost below surface</span></li>
+        <li><span>🌱</span><span>Low biodiversity: mosses, lichens, sedges, dwarf shrubs; food webs are simple but fragile — disruption cascades quickly</span></li>
+        <li><span>🦌</span><span>Key species: caribou/reindeer, arctic fox, polar bear, migratory birds; all highly adapted and vulnerable to rapid change</span></li>
+        <li><span>⚠️</span><span>Climate crisis frontline: Arctic warming 3–4× faster than global average — the "Arctic Amplification" effect</span></li>
+        <li><span>💨</span><span>Permafrost thaw releases methane (CH₄) — 80× more potent than CO₂ over 20 years. Contains ~1.5 trillion tonnes of carbon — a positive feedback bomb</span></li>
+        <li><span>🛢️</span><span>Resource extraction pressure: oil, gas, rare earth minerals wanted by Russia, USA, and China</span></li>
+        <li><span>👥</span><span>Inuit and Sámi peoples' traditional livelihoods threatened: sea ice loss prevents seal hunting; caribou migration routes disrupted</span></li>
+        <li><span>✅</span><span>Solutions: Arctic Council governance (8 nations + indigenous observers), restricting new drilling, indigenous co-management of wildlife, international agreement to protect international waters</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;">
+    <div class="acc-item">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-title"><span class="acc-icon">📝</span> How biomes connect to the unit's big ideas</div>
+        <div class="acc-arrow"></div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-content">
+          <h4>Assessment Links</h4>
+          <ul>
+            <li>Rainforest = over-extraction (deforestation) — links directly to case studies and SDG 15</li>
+            <li>Tundra = climate change consequences — links to Paris/Kyoto and SDG 13</li>
+            <li>Both show indigenous resource management vs. modern extractive approaches</li>
+            <li>Both illustrate ecological tipping points — compare to doomed society case studies</li>
+            <li>Permafrost thaw is a real-world example of a positive feedback loop — essential Criterion A science</li>
+            <li>Amazon connects to the Yanomami (Medha Patkar parallels), co-management, and REDD+</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<div class="divider"></div>
+<section id="case-studies">
+  <div class="section-label">Evidence & Investigation</div>
+  <h2 class="section-title">Case Studies: Know Your Evidence</h2>
+  <p class="section-intro">Criterion B requires you to use specific, accurate evidence. Learn at least one case study in depth for each category. Statistics, dates, and names are essential.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this, 'overextraction')">Over-Extraction</button>
+    <button class="tab-btn" onclick="switchTab(this, 'renewable')">Renewable Resources</button>
+    <button class="tab-btn" onclick="switchTab(this, 'doomed')">Doomed Societies</button>
+  </div>
+
+  <div id="overextraction" class="tab-content active">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🐟</span> Grand Banks Cod Collapse — Canada (1992)</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What happened?</h4>
+            <p>For centuries, the Grand Banks off Newfoundland were one of the world's richest fishing grounds. Industrial-scale fishing using factory trawlers in the 1960s–80s caused the cod population to collapse catastrophically. In 1992, Canada imposed a total moratorium.</p>
+            <h4>Key Facts & Statistics</h4>
+            <ul>
+              <li>Cod population fell by 99% — from ~800,000 tonnes to near zero</li>
+              <li>40,000 fishers and plant workers lost their livelihoods overnight</li>
+              <li>Canadian government paid $400 million in compensation</li>
+              <li>Cod stocks have still not fully recovered 30+ years later</li>
+              <li>Cause: technological overcapacity, poor scientific advice, political pressure to keep fishing</li>
+            </ul>
+            <h4>Unit Theme Links</h4>
+            <ul>
+              <li>Classic example of the "Tragedy of the Commons" (Hardin, 1968)</li>
+              <li>Contrast with indigenous Mi'kmaq sustainable fishing practices — TEK ignored</li>
+              <li>Failure of modern resource management shows limits of science alone</li>
+              <li>Links to SDG 14 (Life Below Water) and ocean governance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🪨</span> Lithium Mining in the Atacama — Chile/Bolivia</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What happened?</h4>
+            <p>The Atacama Desert holds ~50% of the world's known lithium reserves — critical for EV batteries and the clean energy transition. Mining requires pumping vast amounts of brine from fragile salt flats (salares).</p>
+            <h4>Key Facts & Statistics</h4>
+            <ul>
+              <li>1 tonne of lithium requires ~2 million litres of water to extract</li>
+              <li>Atacama receives less than 25mm of rain per year — one of Earth's driest places</li>
+              <li>Indigenous Atacameño communities report dried-up wetlands and loss of flamingo habitat</li>
+              <li>Bolivia nationalised its lithium (2023) — geopolitical resource conflict emerging</li>
+              <li>Demand for lithium expected to increase 40× by 2040 (IEA)</li>
+            </ul>
+            <h4>The Paradox</h4>
+            <ul>
+              <li>Lithium is essential for green energy transition — but extraction harms the environment</li>
+              <li>Illustrates the "resource curse" and sustainability trade-offs within the green economy</li>
+              <li>Criterion D: who benefits from the clean energy transition and who bears the cost?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🌲</span> Amazon Deforestation — Brazil</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What happened?</h4>
+            <p>The Brazilian Amazon has been cleared at accelerating rates since the 1970s. Drivers include cattle ranching, soy farming (for animal feed globally), illegal logging, and gold mining.</p>
+            <h4>Key Facts & Statistics</h4>
+            <ul>
+              <li>~17% of the Amazon has been deforested — scientists warn tipping point at 20–25%</li>
+              <li>Under Bolsonaro (2019–22): deforestation up 59.5% in first year</li>
+              <li>Under Lula (2023–): deforestation fell ~50% in first year</li>
+              <li>Yanomami people's health crisis: illegal gold mining contaminates rivers with mercury</li>
+              <li>Amazon holds ~10% of all Earth's species and 10% of global carbon</li>
+            </ul>
+            <h4>Policy & Governance</h4>
+            <ul>
+              <li>REDD+ (UN): pays countries to protect forests by valuing them as carbon stores</li>
+              <li>EU Deforestation Regulation (2023): bans import of products linked to deforestation</li>
+              <li>Links to Paris Agreement, NDCs, SDG 13, SDG 15, and indigenous rights</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🐋</span> Commercial Whaling & the IWC</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What happened?</h4>
+            <p>Industrial whaling in the 20th century brought multiple species to the brink of extinction. The International Whaling Commission (IWC) imposed a moratorium in 1986.</p>
+            <h4>Key Facts</h4>
+            <ul>
+              <li>Blue whale population fell from ~250,000 to fewer than 3,000 by the 1960s</li>
+              <li>IWC moratorium (1986) has allowed slow recovery — blue whales now ~10,000–25,000</li>
+              <li>Japan withdrew from IWC (2019) and resumed commercial whaling in its EEZ</li>
+              <li>Norway and Iceland continue commercial whaling under formal objections to the moratorium</li>
+              <li>Indigenous subsistence whaling (Inuit, Alaskan Native) is explicitly permitted</li>
+            </ul>
+            <h4>Assessment Links</h4>
+            <ul>
+              <li>Compare indigenous sustainable whaling vs. commercial over-extraction — TEK contrast</li>
+              <li>International governance: sovereignty vs. conservation — Japan's withdrawal undermines the agreement</li>
+              <li>Criterion D: Is the IWC moratorium effective? What are its limits?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="renewable" class="tab-content">
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🌊</span> Aral Sea Collapse — Central Asia</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What happened?</h4>
+            <p>Once the world's 4th largest lake, the Aral Sea in Kazakhstan/Uzbekistan was drained by Soviet-era irrigation projects diverting the Amu Darya and Syr Darya rivers to grow cotton in the desert.</p>
+            <h4>Key Facts & Statistics</h4>
+            <ul>
+              <li>1960s: 68,000 km² — comparable in size to Ireland. Today: ~7,000 km² (mainly North Aral)</li>
+              <li>Fish catches: 40,000 tonnes/year → zero by late 1980s. Fishing villages now 150km from shore</li>
+              <li>Exposed toxic seabed: pesticide-laden dust causes severe respiratory and cancer rates</li>
+              <li>Infant mortality in region is among Central Asia's highest — linked to toxic exposure</li>
+              <li>Partial restoration: Kazakhstan's Kok-Aral Dam (2005) has raised the North Aral Sea level</li>
+            </ul>
+            <h4>Assessment Links</h4>
+            <ul>
+              <li>Classic unsustainable consumption of a freshwater renewable resource (SDG 6)</li>
+              <li>Shows how political decisions override ecological limits — Soviet central planning</li>
+              <li>Partial recovery demonstrates possibility of restoration — but full recovery is impossible</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🌾</span> Ogallala Aquifer — USA Great Plains</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What happened?</h4>
+            <p>The Ogallala (High Plains) Aquifer is one of the world's largest groundwater reserves, spanning 8 US states. It supports ~30% of all US groundwater used for irrigation but is being depleted far faster than it recharges naturally.</p>
+            <h4>Key Facts & Statistics</h4>
+            <ul>
+              <li>Natural recharge rate: 1–6 cm/year. Extraction rate in some areas: up to 1 metre/year</li>
+              <li>Water table has dropped 30–60 metres in parts of Kansas and Texas since the 1940s</li>
+              <li>50–70% depletion estimated in some areas within 50 years at current rates</li>
+              <li>Supports crops worth $20 billion/year: corn, wheat, cotton, sorghum — global food security implications</li>
+              <li>Responses: pivot irrigation systems, drought-resistant crop varieties, water pricing reform</li>
+            </ul>
+            <h4>Links</h4>
+            <ul>
+              <li>Tragedy of the Commons: individual farmers rationally deplete shared resource</li>
+              <li>SDG 2 (Zero Hunger) vs. SDG 6 (Clean Water) — food production vs. freshwater conservation</li>
+              <li>Lessons for India's groundwater depletion in Punjab — similar pattern globally</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="doomed" class="tab-content">
+    <div class="amber-box" style="margin-bottom:1.5rem;">
+      <strong>Jared Diamond's Five-Factor Collapse Framework:</strong> (1) Environmental damage self-inflicted, (2) Climate change, (3) Hostile neighbours, (4) Loss of friendly trading partners, (5) Society's response to environmental problems. Use these five factors when analysing any collapse case.
+    </div>
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🗿</span> Easter Island (Rapa Nui) — Pacific Ocean</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What happened?</h4>
+            <p>Polynesian settlers arrived around 900 CE and built a complex society famous for its moai statues. By the time Europeans arrived (1722), the island was largely deforested and the population had dropped dramatically.</p>
+            <h4>The Collapse Narrative (Diamond)</h4>
+            <ul>
+              <li>Population grew rapidly — trees felled to transport moai, for fuel, and farming land</li>
+              <li>By ~1500 CE, the last palm tree was reportedly cut — "point of no return"</li>
+              <li>Without trees: no canoes → no deep-sea fishing → catastrophic protein shortage</li>
+              <li>Soil erosion reduced crop yields; rival clans began toppling each other's moai</li>
+              <li>Population estimated to have fallen from 10,000–15,000 to ~2,000 by European contact</li>
+            </ul>
+            <h4>Nuance & Debate — Key for Criterion D</h4>
+            <ul>
+              <li>Some historians argue Polynesian rats introduced by settlers contributed to deforestation by eating palm seeds</li>
+              <li>Oral traditions of Rapanui people suggest more resilience than Diamond's narrative allows</li>
+              <li>European contact, disease, and slave raiding to Peru (1862) may have caused most of the population collapse</li>
+              <li>The narrative of "self-inflicted ecocide" has been contested as a Western projection</li>
+            </ul>
+            <div class="highlight-box">Criterion D: Question the source. Diamond's narrative relies heavily on archaeological evidence interpreted by outsiders. Oral traditions and Rapanui scholars offer a different view. A strong response evaluates both and acknowledges the complexity of historical causation.</div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🏔️</span> Norse Greenland — 985–1400 CE</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What happened?</h4>
+            <p>Norse settlers (Vikings) colonised Greenland under Erik the Red around 985 CE. They built two settlements that thrived for ~400 years before vanishing by the early 15th century.</p>
+            <h4>Factors in Collapse (Diamond's Framework)</h4>
+            <ul>
+              <li>Climate: the Little Ice Age made farming progressively impossible from ~1300 CE</li>
+              <li>Self-inflicted: overharvesting of woodland caused soil erosion; pastureland damaged by livestock</li>
+              <li>Cultural rigidity: Norse refused to adopt Inuit techniques — would not eat seal or whale as a primary food source despite living next to the ocean</li>
+              <li>Trade collapse: walrus ivory (main export) lost value when African elephant ivory reached Europe</li>
+              <li>Political abandonment: Norway-Denmark weakened by Black Death, trade routes disrupted</li>
+            </ul>
+            <h4>The Critical Lesson</h4>
+            <ul>
+              <li>Inuit peoples survived the same climate in the same region — using TEK, sea mammals, and kayaks</li>
+              <li>Norse cultural identity ("we are Christian farmers, not pagan hunters") prevented life-saving adaptation</li>
+              <li>Lesson: cultural flexibility and willingness to learn from others can be a matter of survival</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">🏛️</span> Classic Maya Collapse — 800–900 CE</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>What happened?</h4>
+            <p>The Classic Maya civilisation — with cities of 50,000–100,000+ people, complex mathematics, astronomy, and writing — collapsed in the southern lowlands over roughly a century. Major cities were largely abandoned.</p>
+            <h4>Factors in Collapse</h4>
+            <ul>
+              <li>Prolonged mega-droughts identified through lake sediment cores and speleothem (cave formation) analysis</li>
+              <li>Deforestation for farming, fuel, and monument construction — contributing to local rainfall reduction</li>
+              <li>Soil exhaustion: intensive slash-and-burn agriculture depleted nutrients</li>
+              <li>Overpopulation: cities grew beyond sustainable resource base</li>
+              <li>Political fragmentation: constant inter-city warfare disrupted trade networks</li>
+            </ul>
+            <h4>Nuance — Essential for Criterion D</h4>
+            <ul>
+              <li>The Maya did NOT disappear — ~7 million Maya people live today in Mexico and Guatemala</li>
+              <li>Northern cities (Chichén Itzá, Uxmal) survived — different geology, more accessible water</li>
+              <li>Was this a collapse or a political decentralisation? Scholars debate this</li>
+              <li>Criterion D question: Was this a failure of governance, environmental determinism, or both?</li>
+            </ul>
+            <div class="highlight-box">Connecting point: The Maya case links to the debate about climate change as a "threat multiplier" — environmental stress alone rarely collapses societies; it is the interaction with political failure, inequality, and conflict that creates collapse conditions. Compare with today's climate-fragile states.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNIFICANT INDIVIDUALS -->
+<div class="divider"></div>
+<section id="individuals">
+  <div class="section-label">Significant Individuals</div>
+  <h2 class="section-title">People Who Changed the Conversation</h2>
+  <p class="section-intro">Know these individuals well — their background, key contributions, and how their work connects to sustainability themes. For Criterion D, be ready to evaluate their impact critically — including any controversy or limitations.</p>
+
+  <div class="individuals-grid">
+    <div class="person-card">
+      <div class="person-avatar">🌱</div>
+      <div class="person-name">Greta Thunberg</div>
+      <div class="person-role">CLIMATE ACTIVIST · SWEDEN · BORN 2003</div>
+      <div class="person-bio">Started striking outside the Swedish parliament in August 2018 demanding stronger climate action. Her "Skolstrejk för klimatet" sign sparked a global youth movement that grew into millions of participants.</div>
+      <ul class="person-key-points">
+        <li>Founded Fridays for Future (FFF) — September 2019 global strike: 4 million participants in 161 countries</li>
+        <li>"How dare you" speech at UN Climate Summit, New York (2019) — held world leaders accountable</li>
+        <li>Time Person of the Year 2019 — youngest recipient ever</li>
+        <li>Sailed zero-emissions across the Atlantic to attend COP25, refusing to fly</li>
+        <li>Diagnosed with Asperger syndrome — describes it as her "superpower" for focus</li>
+        <li>Significance: galvanised youth political engagement globally; increased media and public pressure on governments</li>
+        <li>Criticism: accused of celebrity activism without policy expertise; message can oversimplify complex trade-offs</li>
+        <li>Direct policy impact is debated — but her influence on NDC ambition discussions at COP26 was real</li>
+      </ul>
+    </div>
+
+    <div class="person-card">
+      <div class="person-avatar">💧</div>
+      <div class="person-name">Medha Patkar</div>
+      <div class="person-role">SOCIAL ACTIVIST · INDIA · BORN 1954</div>
+      <div class="person-bio">Social worker who led the Narmada Bachao Andolan (NBA) — Save the Narmada Movement — opposing the Sardar Sarovar Dam and 30+ large dams on the Narmada River that would displace hundreds of thousands.</div>
+      <ul class="person-key-points">
+        <li>Sardar Sarovar Dam displaced 300,000+ people, mostly Adivasi (indigenous) communities</li>
+        <li>Led hunger strikes and "jal satyagrahas" — standing in rising floodwaters as dam gates opened in protest</li>
+        <li>World Bank withdrew funding in 1993 after independent review cited inadequate resettlement protections</li>
+        <li>Raised global awareness of large infrastructure projects' social and environmental costs</li>
+        <li>Co-founded National Alliance of People's Movements — connects environmental with human rights struggles</li>
+        <li>Significance: shows intersection of development, indigenous rights, and sustainability</li>
+        <li>Criticism: opponents argued the dam provides water and electricity to millions in drought-prone Gujarat</li>
+        <li>This trade-off is central to Criterion D: development for whom, at whose cost?</li>
+      </ul>
+    </div>
+
+    <div class="person-card">
+      <div class="person-avatar">🔬</div>
+      <div class="person-name">Dr. Vandana Shiva</div>
+      <div class="person-role">PHYSICIST & ENVIRONMENTALIST · INDIA · BORN 1952</div>
+      <div class="person-bio">Physicist turned environmental activist and author. Founded Navdanya (nine seeds), a seed-saving and organic farming movement. Vocal critic of industrial agriculture, GMOs, and the corporate control of food systems.</div>
+      <ul class="person-key-points">
+        <li>Supported the Chipko Movement — women hugged trees to stop logging in the Himalayas (1970s)</li>
+        <li>Founded Navdanya seed bank — preserving 5,000+ traditional crop varieties including ancient rice strains</li>
+        <li>Author of "Staying Alive" (1988) — introduced ecofeminism and critiqued Western development models</li>
+        <li>Right Livelihood Award 1993 ("Alternative Nobel Prize") for contributions to biodiversity</li>
+        <li>Connects TEK to food sovereignty, women's rights, and SDG 2 (Zero Hunger)</li>
+        <li>Significance: demonstrates that traditional agricultural knowledge is a key sustainability resource</li>
+        <li>Controversy: mainstream scientists dispute some of her GMO claims; accused of cherry-picking evidence</li>
+        <li>Criterion D: evaluate the scientific validity of her claims vs. her broader systemic critique</li>
+      </ul>
+    </div>
+
+    <div class="person-card">
+      <div class="person-avatar">📊</div>
+      <div class="person-name">Wangari Maathai</div>
+      <div class="person-role">ENVIRONMENTALIST & POLITICIAN · KENYA · 1940–2011</div>
+      <div class="person-bio">Kenyan environmental and political activist. Founded the Green Belt Movement in 1977, mobilising rural women to plant trees across Kenya. First African woman to win the Nobel Peace Prize (2004).</div>
+      <ul class="person-key-points">
+        <li>Green Belt Movement planted 51 million trees across Kenya and Africa by 2011</li>
+        <li>Argued deforestation drove poverty, soil erosion, water scarcity, and conflict</li>
+        <li>Connected environmental degradation directly to governance failure and human rights violations</li>
+        <li>Nobel Committee: "contribution to sustainable development, democracy, and peace" — unprecedented framing</li>
+        <li>Faced harassment, arrest, and physical violence under Kenyan President Moi's dictatorship in the 1990s</li>
+        <li>Served as Deputy Environment Minister (2003–2005) — bridged activism and government</li>
+        <li>Significance: proved community-led, women-centred conservation can achieve large-scale results</li>
+        <li>Link to SDG 15, SDG 5 (Gender Equality), and the Chipko Movement parallel in India</li>
+      </ul>
+    </div>
+
+    <div class="person-card">
+      <div class="person-avatar">🌡️</div>
+      <div class="person-name">James Hansen</div>
+      <div class="person-role">CLIMATE SCIENTIST · USA · BORN 1941</div>
+      <div class="person-bio">NASA scientist who delivered landmark congressional testimony in 1988 declaring with 99% confidence that human-caused global warming had already begun — one of the most consequential moments in climate science communication.</div>
+      <ul class="person-key-points">
+        <li>1988 US Senate testimony in a heatwave summer brought climate change to mainstream political attention</li>
+        <li>Led NASA Goddard Institute for Space Studies (1981–2013) — decades of climate data</li>
+        <li>Arrested multiple times at climate protests after leaving NASA — scientist turned activist</li>
+        <li>Author of "Storms of My Grandchildren" — argues Paris Agreement's NDC system is dangerously inadequate</li>
+        <li>Advocates for nuclear energy as necessary alongside renewables — controversial position in environmental movement</li>
+        <li>Published landmark 2023 paper warning we are entering a period of rapid warming acceleration</li>
+        <li>Significance: demonstrates the science-policy interface and how scientific evidence translates into political action</li>
+        <li>Criterion D: evaluate the role of scientists in shaping public policy — and the limits of that influence</li>
+      </ul>
+    </div>
+
+    <div class="person-card">
+      <div class="person-avatar">⚗️</div>
+      <div class="person-name">Rachel Carson</div>
+      <div class="person-role">MARINE BIOLOGIST & AUTHOR · USA · 1907–1964</div>
+      <div class="person-bio">Marine biologist and author whose 1962 book "Silent Spring" documented the devastating effects of chemical pesticides on ecosystems — especially the insecticide DDT's impact on bird populations. Her work launched the modern environmental movement.</div>
+      <ul class="person-key-points">
+        <li>"Silent Spring" (1962) showed how DDT moved through food chains, thinning raptor eggshells — bald eagles nearly extinct</li>
+        <li>Faced fierce opposition from the chemical industry (DuPont, Velsicol) who tried to discredit her work</li>
+        <li>President Kennedy ordered a federal review of pesticide policy directly in response</li>
+        <li>DDT banned in USA 1972 — bald eagle population recovered from 417 breeding pairs to 10,000+</li>
+        <li>Her advocacy directly contributed to the creation of the US Environmental Protection Agency (EPA, 1970)</li>
+        <li>Suffered from cancer herself while finishing the book — published posthumously she died in 1964</li>
+        <li>Significance: demonstrated that scientific evidence, clearly communicated to the public, can force policy change</li>
+        <li>Criterion D: compare her corporate opposition to industry attacks on climate science today — "tobacco science" parallels</li>
+      </ul>
+    </div>
+
+    <div class="person-card">
+      <div class="person-avatar">🌍</div>
+      <div class="person-name">Gro Harlem Brundtland</div>
+      <div class="person-role">FORMER PM OF NORWAY & UN DIRECTOR · BORN 1939</div>
+      <div class="person-bio">Chair of the World Commission on Environment and Development that produced "Our Common Future" (1987) — the landmark report that defined sustainable development. Former WHO Director-General and three-time Prime Minister of Norway.</div>
+      <ul class="person-key-points">
+        <li>Chaired the Brundtland Commission (1983–87) on behalf of the UN Secretary-General</li>
+        <li>"Our Common Future" (1987) introduced the now-standard definition of sustainable development</li>
+        <li>Definition: "development that meets the needs of the present without compromising the ability of future generations to meet their own needs"</li>
+        <li>This definition underpins all SDGs, the Paris Agreement, and sustainability education including this unit</li>
+        <li>Led WHO (1998–2003) — connected global health to environmental sustainability</li>
+        <li>Significance: her definition gave the entire sustainability field a common language and framework</li>
+      </ul>
+    </div>
+
+    <div class="person-card">
+      <div class="person-avatar">📚</div>
+      <div class="person-name">Jared Diamond</div>
+      <div class="person-role">GEOGRAPHER & AUTHOR · USA · BORN 1937</div>
+      <div class="person-bio">Evolutionary biologist and geographer best known for "Guns, Germs and Steel" (1997) and "Collapse" (2005), which analyses why past civilisations failed and what modern societies can learn from them.</div>
+      <ul class="person-key-points">
+        <li>"Collapse" (2005): studied Easter Island, Norse Greenland, Maya, and other societies to identify patterns of collapse</li>
+        <li>Five-factor framework: environmental damage, climate change, hostile neighbours, lost trade partners, societal response</li>
+        <li>Argues that environmental mismanagement is consistently a root cause of societal failure</li>
+        <li>His Easter Island narrative has been contested by Rapanui scholars and historians — important for Criterion D</li>
+        <li>Pulitzer Prize winner — "Guns, Germs and Steel" (1998)</li>
+        <li>Significance: his framework is directly useful for your assessment — but apply it critically, not uncritically</li>
+        <li>Key question: does Diamond oversimplify historical collapse? What perspectives does he exclude?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<div class="divider"></div>
+<section id="solutions">
+  <div class="section-label">Pathways Forward</div>
+  <h2 class="section-title">Solutions to Sustainability Challenges</h2>
+  <p class="section-intro">For Criterion D, you must evaluate solutions — not just describe them. For each solution, consider: Who benefits? Who pays? Is it politically feasible? Does it address root causes or just symptoms? What are the trade-offs?</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this, 'sol-policy')">Policy & Governance</button>
+    <button class="tab-btn" onclick="switchTab(this, 'sol-tech')">Technology & Innovation</button>
+    <button class="tab-btn" onclick="switchTab(this, 'sol-community')">Community & Indigenous</button>
+    <button class="tab-btn" onclick="switchTab(this, 'sol-evaluate')">Evaluating Solutions</button>
+  </div>
+
+  <div id="sol-policy" class="tab-content active">
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <div class="solution-icon">💰</div>
+        <div class="solution-title">Carbon Pricing & Taxes</div>
+        <div class="solution-scale">NATIONAL / INTERNATIONAL</div>
+        <div class="solution-desc">Making fossil fuels more expensive by taxing CO₂ emissions forces businesses and consumers to shift to cleaner alternatives. Revenue can fund green transitions or be returned to citizens.</div>
+        <ul class="solution-examples">
+          <li>British Columbia, Canada: carbon tax since 2008 — emissions fell while economy grew</li>
+          <li>EU Emissions Trading System (ETS): covers ~40% of EU emissions</li>
+          <li>Criticism: regressive — hits low-income households harder unless revenue is redistributed</li>
+          <li>Link to Kyoto's CDM and Paris Article 6 carbon markets</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🏞️</div>
+        <div class="solution-title">Protected Areas & Marine Reserves</div>
+        <div class="solution-scale">NATIONAL / INTERNATIONAL</div>
+        <div class="solution-desc">Designating land or ocean areas where extractive activities are restricted or banned — allowing ecosystems to recover and biodiversity to thrive.</div>
+        <ul class="solution-examples">
+          <li>30×30 target: protect 30% of land and ocean by 2030 (agreed at COP15, 2022)</li>
+          <li>Marine Protected Areas (MPAs): fish populations recover inside no-take zones</li>
+          <li>Challenge: enforcement in remote areas; "paper parks" that exist only on paper</li>
+          <li>Key risk: excluding indigenous communities who managed these areas sustainably for centuries</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🌳</div>
+        <div class="solution-title">REDD+ Forest Finance</div>
+        <div class="solution-scale">INTERNATIONAL</div>
+        <div class="solution-desc">UN mechanism that pays tropical countries to protect forests by quantifying their value as carbon stores. Developed nations pay developing ones to keep forests standing.</div>
+        <ul class="solution-examples">
+          <li>Brazil's Amazon Fund (Norway, Germany): paid for measurable deforestation reduction</li>
+          <li>Challenge: "leakage" — deforestation moves elsewhere when one area is protected</li>
+          <li>Benefit: provides economic alternative to clearing for cattle or soy</li>
+          <li>Indigenous communities must be included in benefit-sharing arrangements</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🎣</div>
+        <div class="solution-title">Fishing Quotas & Ocean Governance</div>
+        <div class="solution-scale">NATIONAL / INTERNATIONAL</div>
+        <div class="solution-desc">Scientifically determined catch limits that allow fish populations to sustain themselves. Requires effective monitoring and enforcement to prevent cheating.</div>
+        <ul class="solution-examples">
+          <li>EU Common Fisheries Policy: sets annual quotas for Atlantic species</li>
+          <li>IWC moratorium on commercial whaling (1986) — partial success</li>
+          <li>Grand Banks: moratorium imposed too late, stock still not recovered</li>
+          <li>Satellite monitoring: now possible to track fishing vessels globally (Global Fishing Watch)</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🏛️</div>
+        <div class="solution-title">International Climate Finance</div>
+        <div class="solution-scale">INTERNATIONAL</div>
+        <div class="solution-desc">Wealthy nations that caused most historical emissions provide financial support to developing nations for both mitigation (cutting emissions) and adaptation (adjusting to climate impacts).</div>
+        <ul class="solution-examples">
+          <li>$100 billion/year pledge (Paris Agreement) — not consistently met</li>
+          <li>Loss and Damage Fund (COP27, 2022) — for irreversible climate impacts</li>
+          <li>Green Climate Fund: supports renewable energy projects in developing world</li>
+          <li>Criterion D: climate finance is a matter of climate justice — polluter pays principle</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">📜</div>
+        <div class="solution-title">Environmental Law & Rights of Nature</div>
+        <div class="solution-scale">NATIONAL</div>
+        <div class="solution-desc">Giving natural systems legal standing — so rivers, forests, or ecosystems can be represented in court, preventing exploitation in the same way human rights law prevents exploitation of people.</div>
+        <ul class="solution-examples">
+          <li>Whanganui River, NZ (2017): granted legal personhood — first river in the world</li>
+          <li>Ecuador's constitution (2008): rights of Pachamama (Mother Earth)</li>
+          <li>Bolivia: Law of the Rights of Mother Earth (2010)</li>
+          <li>Connects to Māori Kaitiakitanga and indigenous legal frameworks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="sol-tech" class="tab-content">
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <div class="solution-icon">☀️</div>
+        <div class="solution-title">Renewable Energy Scaling</div>
+        <div class="solution-scale">GLOBAL</div>
+        <div class="solution-desc">Rapid deployment of solar, wind, and other renewables to replace fossil fuels. Solar costs have fallen 90% in a decade, making this now the cheapest form of new electricity generation globally.</div>
+        <ul class="solution-examples">
+          <li>IEA: renewables must triple by 2030 to meet climate targets</li>
+          <li>Green hydrogen: using renewable electricity to make zero-carbon fuel for shipping and aviation</li>
+          <li>Battery storage: solving the intermittency problem</li>
+          <li>Trade-off: requires massive mineral extraction (lithium, cobalt, nickel)</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🏗️</div>
+        <div class="solution-title">Green Buildings & Retrofitting</div>
+        <div class="solution-scale">LOCAL / NATIONAL</div>
+        <div class="solution-desc">Buildings account for ~40% of global energy use. Designing new buildings to net-zero standard and retrofitting old ones with insulation, heat pumps, and solar panels dramatically cuts emissions.</div>
+        <ul class="solution-examples">
+          <li>Passive house standard: buildings so well-insulated they need almost no heating</li>
+          <li>EU: all new buildings must be zero-emission from 2030</li>
+          <li>Challenge: retrofitting millions of old buildings is expensive — who pays?</li>
+          <li>Green roofs: reduce urban heat island effect, manage stormwater, improve biodiversity</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🌾</div>
+        <div class="solution-title">Precision & Regenerative Agriculture</div>
+        <div class="solution-scale">LOCAL / NATIONAL</div>
+        <div class="solution-desc">Using technology (drones, sensors, AI) to apply water, fertiliser, and pesticide only where and when needed — dramatically reducing waste. Regenerative agriculture rebuilds soil carbon.</div>
+        <ul class="solution-examples">
+          <li>Precision irrigation: reduces water use by 30–50% vs. conventional methods</li>
+          <li>Vertical farming: grows food in urban buildings using LED lights and hydroponics</li>
+          <li>Lab-grown meat: could reduce meat production land use by 90%</li>
+          <li>Vandana Shiva's Navdanya model: traditional polyculture as an alternative approach</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🔄</div>
+        <div class="solution-title">Circular Economy</div>
+        <div class="solution-scale">NATIONAL / INTERNATIONAL</div>
+        <div class="solution-desc">Redesigning the economy so that resources are kept in use for as long as possible — products are repaired, reused, or recycled rather than discarded. Moves away from a "take-make-waste" model.</div>
+        <ul class="solution-examples">
+          <li>EU Circular Economy Action Plan: right to repair, product durability standards</li>
+          <li>Interface carpet company: carpets made from recycled fishing nets, designed for take-back</li>
+          <li>Challenge: companies resist because planned obsolescence drives sales</li>
+          <li>Battery recycling for EV sector — critical for reducing lithium demand</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🛰️</div>
+        <div class="solution-title">Technology for Monitoring & Enforcement</div>
+        <div class="solution-scale">GLOBAL</div>
+        <div class="solution-desc">Satellite imagery, AI, and sensor networks now make it possible to monitor deforestation, illegal fishing, and pollution in near-real time — improving accountability and enforcement.</div>
+        <ul class="solution-examples">
+          <li>Global Forest Watch: satellite deforestation alerts within 24 hours</li>
+          <li>Global Fishing Watch: tracks ~70,000 commercial fishing vessels via satellite</li>
+          <li>AI for wildlife poaching detection — camera trap image analysis</li>
+          <li>Limitation: technology can monitor but only human governance can enforce</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="sol-community" class="tab-content">
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <div class="solution-icon">🤝</div>
+        <div class="solution-title">Co-Management of Natural Resources</div>
+        <div class="solution-scale">LOCAL / NATIONAL</div>
+        <div class="solution-desc">Governments and indigenous/local communities sharing authority over resource management — combining TEK with scientific monitoring and government legal powers.</div>
+        <ul class="solution-examples">
+          <li>Gwaii Haanas, Canada: 50/50 Haida-government management board</li>
+          <li>Namibia Communal Conservancies: community management, wildlife revenue shared locally</li>
+          <li>Requires Free, Prior and Informed Consent (FPIC) for all decisions</li>
+          <li>Evidence: co-managed areas often have better biodiversity outcomes than government-only parks</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🌱</div>
+        <div class="solution-title">Community-Led Reforestation</div>
+        <div class="solution-scale">LOCAL / NATIONAL</div>
+        <div class="solution-desc">Communities planting and managing trees in their local area, combining carbon sequestration with local benefits including food security, water regulation, and biodiversity.</div>
+        <ul class="solution-examples">
+          <li>Green Belt Movement (Wangari Maathai): 51 million trees in Kenya</li>
+          <li>Great Green Wall Initiative: African-led regreening across the Sahel — 15% of target met by 2022</li>
+          <li>Farmer-managed natural regeneration (FMNR) in Niger: 5 million hectares restored</li>
+          <li>Key principle: communities must control and benefit from the trees they plant</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">📖</div>
+        <div class="solution-title">Environmental Education & Youth Activism</div>
+        <div class="solution-scale">LOCAL / GLOBAL</div>
+        <div class="solution-desc">Education changes values, behaviours, and political engagement. Youth activism creates political pressure for systemic change that individual behaviour change alone cannot achieve.</div>
+        <ul class="solution-examples">
+          <li>Fridays for Future (Greta Thunberg): 4 million participants, 161 countries (Sept 2019)</li>
+          <li>UNESCO ESD (Education for Sustainable Development) programme</li>
+          <li>Limits: individual behaviour change is necessary but insufficient without systemic policy change</li>
+          <li>Greenwashing risk: companies use sustainability messaging to deflect from real reform</li>
+        </ul>
+      </div>
+      <div class="solution-card">
+        <div class="solution-icon">🌿</div>
+        <div class="solution-title">Traditional Knowledge Integration</div>
+        <div class="solution-scale">LOCAL / NATIONAL</div>
+        <div class="solution-desc">Formally integrating Traditional Ecological Knowledge (TEK) into national and international policy frameworks, giving indigenous communities legal recognition as resource managers.</div>
+        <ul class="solution-examples">
+          <li>IPBES: now formally integrates TEK alongside Western science in biodiversity assessments</li>
+          <li>New Zealand Resource Management Act: integrates Kaitiakitanga principles</li>
+          <li>Australia: Aboriginal rangers paid as professional environmental managers</li>
+          <li>Challenge: intellectual property — who owns indigenous knowledge? Biopiracy is real</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="sol-evaluate" class="tab-content">
+    <div class="amber-box" style="margin-bottom:1.5rem;">
+      <strong>Criterion D Framework for Evaluating Solutions:</strong> Every solution must be evaluated across multiple dimensions. A strong response does not simply list solutions — it evaluates their effectiveness, feasibility, and trade-offs.
+    </div>
+    <div class="accordion">
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">📋</span> The Five Questions to Ask About Any Solution</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <ul>
+              <li><strong>Effectiveness:</strong> Does the evidence show it actually works? At what scale?</li>
+              <li><strong>Feasibility:</strong> Is it politically, economically, and technically achievable? Who has to agree for it to happen?</li>
+              <li><strong>Equity:</strong> Who benefits and who bears the costs? Does it worsen or reduce inequality?</li>
+              <li><strong>Unintended consequences:</strong> What could go wrong? (Jevons Paradox, greenwashing, displacement)</li>
+              <li><strong>Systemic change:</strong> Does it address root causes (overconsumption, power structures) or just symptoms?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">⚖️</span> Technology vs. Behaviour Change vs. Policy — Which Matters Most?</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <h4>The Debate</h4>
+            <p>Three broad camps exist in sustainability thinking:</p>
+            <ul>
+              <li><strong>Techno-optimists</strong> (e.g. Bill Gates): technology and innovation will solve climate change — nuclear power, carbon capture, precision farming</li>
+              <li><strong>Behaviour-change advocates</strong>: individuals must consume less, fly less, eat less meat — systemic change starts with personal choice</li>
+              <li><strong>Political economists</strong> (e.g. Kate Raworth — Doughnut Economics): the system itself must change — capitalism's growth imperative is incompatible with sustainability</li>
+            </ul>
+            <h4>Conclusion for Assessment</h4>
+            <p>A strong Criterion D response argues that all three are necessary but insufficient alone — and evaluates which is most urgent given the timeline of climate change and the political realities of our moment. Avoid simplistic "technology will save us" or "it's all individuals' fault" conclusions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title"><span class="acc-icon">✍️</span> Model Evaluative Conclusion for Criterion D</div>
+          <div class="acc-arrow"></div>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            <div class="highlight-box">
+              "Overall, I would argue that no single solution is sufficient to address the sustainability crisis. While technological innovation — such as renewable energy — is essential, the Jevons Paradox reminds us that efficiency gains without policy constraints often lead to increased consumption. International agreements like the Paris Agreement create important political frameworks but lack enforcement mechanisms, limiting their effectiveness. The most promising approaches combine multiple strategies: co-management models that integrate TEK with government resources, carbon pricing that creates economic incentives for change, and community-led conservation that distributes both responsibility and benefit more equitably. The key insight is that sustainability requires systemic change — political, economic, and cultural — not merely technological solutions applied to an unchanged system."
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<div class="divider"></div>
+<section id="quiz">
+  <div class="section-label">Practice & Assessment Prep</div>
+  <h2 class="section-title">Test Your Knowledge</h2>
+  <p class="section-intro">Work through these questions mapped to MYP Criteria A–D. Read the feedback carefully — it models good assessment writing.</p>
+  <div class="quiz-container">
+    <div id="quiz-area"></div>
+  </div>
+</section>
+
+<!-- KEY TERMS -->
+<div class="divider"></div>
+<section id="terms">
+  <div class="section-label">Vocabulary Builder</div>
+  <h2 class="section-title">Key Terms Flashcards</h2>
+  <p class="section-intro">Click any card to reveal the definition. Precise vocabulary is essential for Criterion A.</p>
+  <div class="terms-grid" id="terms-grid"></div>
+</section>
+
+<footer>
+  <p>EarthWise — MYP Year 5 I&S Revision Hub · Sustainability & Resource Management</p>
+  <p style="margin-top:0.5rem;">Criteria <strong>A · B · C · D</strong> · Use this to revise, reflect, and prepare for your end-of-year assessment.</p>
+</footer>
+
+<script>
+// ===================== ACCORDION =====================
+function toggleAcc(header) {
+  const item = header.parentElement;
+  item.classList.toggle('open');
+}
+
+// ===================== TABS =====================
+function switchTab(btn, id) {
+  const section = btn.closest('section') || btn.closest('div.tab-wrapper') || btn.parentElement.parentElement;
+  // Find closest container that has both tab-btn and tab-content
+  let container = btn.parentElement;
+  while (container && !container.querySelector('.tab-content')) {
+    container = container.parentElement;
+  }
+  if (!container) return;
+  container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  container.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const target = container.querySelector('#' + id);
+  if (target) target.classList.add('active');
+}
+
+// ===================== FLASHCARDS =====================
+const terms = [
+  { word: "Sustainability", hint: "Brundtland, 1987", def: "Meeting the needs of the present without compromising the ability of future generations to meet their own needs." },
+  { word: "SDGs", hint: "UN Agenda 2030", def: "17 Sustainable Development Goals adopted by all 193 UN member states in 2015 — covering poverty, health, education, climate, and more, with a deadline of 2030." },
+  { word: "NDCs (Nationally Determined Contributions)", hint: "Paris Agreement", def: "Each country's self-declared plan for reducing greenhouse gas emissions under the Paris Agreement. NDCs are voluntary — not legally binding — and must be reviewed every 5 years." },
+  { word: "Common But Differentiated Responsibilities", hint: "Climate law principle", def: "Principle that all countries share responsibility for climate change, but developed nations bear a greater burden due to their historical emissions and greater economic capacity." },
+  { word: "Tragedy of the Commons", hint: "Hardin, 1968", def: "The tendency for shared, unregulated resources to be depleted because each individual acts in their own short-term self-interest, ignoring the collective long-term cost." },
+  { word: "Traditional Ecological Knowledge (TEK)", hint: "Indigenous systems", def: "The accumulated knowledge, practices, and beliefs about the relationship between living beings and their environment, held and transmitted by indigenous communities across generations." },
+  { word: "Carbon Sink", hint: "Climate science", def: "A natural system — forest, ocean, or soil — that absorbs more CO₂ from the atmosphere than it releases. The Amazon is a critical global carbon sink now under threat from deforestation." },
+  { word: "Permafrost", hint: "Arctic tundra", def: "Permanently frozen ground found in polar and alpine regions. Thawing permafrost releases methane (CH₄), a greenhouse gas 80× more potent than CO₂, creating a dangerous warming feedback loop." },
+  { word: "Jevons Paradox", hint: "Economic theory", def: "The observation that technological improvements that increase efficiency of resource use often lead to increased total consumption of that resource — not less — because lower cost encourages more use." },
+  { word: "REDD+", hint: "Forest finance mechanism", def: "Reducing Emissions from Deforestation and Forest Degradation — a UN mechanism that pays developing countries to protect their tropical forests by valuing them as carbon stores." },
+  { word: "Tipping Point", hint: "Climate/ecology", def: "A threshold beyond which a system undergoes rapid, self-reinforcing, and potentially irreversible change. Examples: Amazon dieback, Arctic ice loss, permafrost methane release." },
+  { word: "Kaitiakitanga", hint: "Māori concept", def: "A Māori principle of guardianship and stewardship — the obligation to protect and care for the natural world for future generations. Now embedded in New Zealand environmental law." },
+  { word: "Energiewende", hint: "German policy", def: "Germany's 'energy transition' — a national strategy to phase out both nuclear and fossil fuel energy and replace them with renewables. Launched 2010, accelerated after Fukushima (2011)." },
+  { word: "Co-management", hint: "Resource governance", def: "A collaborative system where governments and indigenous or local communities share authority and responsibility over natural resource management, combining TEK and scientific knowledge." },
+  { word: "Ecological Footprint", hint: "Measurement tool", def: "A measure of human demand on nature — the area of biologically productive land and water needed to produce resources used and absorb waste generated by a person, city, or country." },
+  { word: "Narmada Bachao Andolan", hint: "India", def: "The 'Save the Narmada' movement led by Medha Patkar opposing large dams that displaced 300,000+ Adivasi (indigenous) communities. World Bank withdrew funding in 1993 after independent review." },
+  { word: "Clean Development Mechanism (CDM)", hint: "Kyoto Protocol", def: "A Kyoto Protocol mechanism allowing developed countries to fund emission-reduction projects in developing countries and earn carbon credits — controversial due to issues of verification and fraud." },
+  { word: "Green Belt Movement", hint: "Kenya / Wangari Maathai", def: "Founded by Wangari Maathai in 1977; mobilised Kenyan women to plant trees, linking environmental restoration with poverty reduction, women's rights, and democratic governance." },
+  { word: "Ratchet Mechanism", hint: "Paris Agreement", def: "A Paris Agreement requirement that each country's NDCs must be reviewed and increased in ambition every 5 years — designed to gradually raise global climate action over time." },
+  { word: "Biopiracy", hint: "Indigenous knowledge", def: "The commercial exploitation of biological resources or traditional knowledge of indigenous communities without fair compensation or consent — a risk when TEK is integrated into global systems." },
+  { word: "Jal Satyagraha", hint: "India / Narmada", def: "'Water truth-force' — protesters standing in rising reservoir water to resist dam construction. Used by Medha Patkar and the NBA to draw international attention to the Narmada displacement." },
+  { word: "Positive Feedback Loop", hint: "Climate science", def: "When the effects of warming cause further warming — e.g. melting Arctic ice exposes dark ocean (absorbs more heat), which causes more ice to melt. Permafrost thaw releasing methane is another example." },
+  { word: "Arctic Amplification", hint: "Climate science", def: "The phenomenon whereby the Arctic is warming 3–4× faster than the global average, due to feedback loops including ice-albedo feedback and changes in atmospheric circulation patterns." },
+  { word: "Free, Prior and Informed Consent (FPIC)", hint: "Indigenous rights", def: "The right of indigenous peoples to give or withhold consent before any project affecting their lands, resources, or rights can proceed. Enshrined in the UN Declaration on the Rights of Indigenous Peoples (UNDRIP)." },
+];
+
+const grid = document.getElementById('terms-grid');
+terms.forEach(t => {
+  const card = document.createElement('div');
+  card.className = 'term-card';
+  card.innerHTML = `
+    <div class="term-front">
+      <div class="term-word">${t.word}</div>
+      <div class="term-hint">${t.hint}</div>
+      <div class="flip-hint">tap to reveal →</div>
+    </div>
+    <div class="term-back">
+      <div class="term-def">${t.def}</div>
+    </div>`;
+  card.addEventListener('click', () => card.classList.toggle('flipped'));
+  grid.appendChild(card);
+});
+
+// ===================== QUIZ =====================
+const questions = [
+  {
+    crit: "Criterion A — Knowing & Understanding",
+    q: "What is the key structural difference between the Kyoto Protocol and the Paris Agreement?",
+    options: [
+      "Kyoto was signed by more countries and was more ambitious",
+      "Paris Agreement emission targets are legally binding while Kyoto's were not",
+      "Kyoto Protocol applied legally binding targets only to developed nations; Paris applies to all 196 countries through voluntary NDCs",
+      "The Paris Agreement does not set any temperature targets"
+    ],
+    correct: 2,
+    feedback: "Correct. Kyoto applied legally binding targets only to developed nations under CBDR. Paris is universal — all 196 countries submit NDCs — but those NDCs are not legally binding. Knowing this distinction precisely is essential for Criterion A."
+  },
+  {
+    crit: "Criterion A — Knowing & Understanding",
+    q: "What is 'Traditional Ecological Knowledge' (TEK)?",
+    options: [
+      "Knowledge produced by university researchers studying indigenous communities",
+      "A GPS-based system used to map traditional territorial boundaries",
+      "Accumulated knowledge, practices, and beliefs about ecosystems held by indigenous communities and transmitted across generations",
+      "A UN programme for cataloguing global biodiversity"
+    ],
+    correct: 2,
+    feedback: "Well done. TEK refers to the accumulated wisdom of indigenous and local communities about ecological relationships — passed down through ceremony, oral tradition, and practice. It is increasingly recognised as complementary to Western science. Always define it precisely in Criterion A responses."
+  },
+  {
+    crit: "Criterion A — Knowing & Understanding",
+    q: "What is the 'Jevons Paradox' and why does it matter for sustainability?",
+    options: [
+      "The idea that renewable energy is always more cost-effective than fossil fuels",
+      "The observation that technological efficiency improvements often lead to increased total resource consumption, not less",
+      "A 19th century population theory predicting famine from overpopulation",
+      "The principle that economic growth and environmental protection are always incompatible"
+    ],
+    correct: 1,
+    feedback: "Correct. Jevons (1865) showed that as coal engines became more efficient in Britain, coal consumption increased because lower cost led to wider use. Today: fuel-efficient cars → more driving; LED bulbs → lights left on longer. This challenges the idea that technology alone can solve sustainability — a powerful Criterion D argument."
+  },
+  {
+    crit: "Criterion B — Investigating",
+    q: "In the Grand Banks Cod collapse, what was the PRIMARY driver?",
+    options: [
+      "A viral epidemic spread through the cod population",
+      "Industrial-scale fishing using factory trawlers, which vastly exceeded sustainable catch levels",
+      "Ocean warming from climate change that exceeded cod's thermal tolerance",
+      "Traditional Mi'kmaq fishing practices that had depleted stocks over centuries"
+    ],
+    correct: 1,
+    feedback: "Correct. Industrial-scale fishing using factory trawlers and sonar allowed catch rates that far exceeded sustainable levels. The cod population fell by 99%. This illustrates the Tragedy of the Commons — individually rational behaviour led to collective destruction. Use this specific case with statistics for Criterion B evidence."
+  },
+  {
+    crit: "Criterion B — Investigating",
+    q: "Which ecological feature of the Arctic Tundra is most critical for understanding climate change?",
+    options: [
+      "Its very high biodiversity makes it resilient to environmental change",
+      "Permafrost stores approximately 1.5 trillion tonnes of carbon — when it thaws, it releases methane, creating a dangerous positive feedback loop",
+      "The tundra is a major carbon sink that helps offset fossil fuel emissions",
+      "Arctic warming occurs at the same rate as the global average"
+    ],
+    correct: 1,
+    feedback: "Correct. Permafrost stores roughly 1.5 trillion tonnes of organic carbon. As temperatures rise (at 3–4× the global average in the Arctic), thawing releases methane — 80× more potent than CO₂ over 20 years. This is a positive feedback loop: warming → thaw → more methane → more warming. Use this for Criterion B evidence about climate tipping points."
+  },
+  {
+    crit: "Criterion D — Thinking Critically",
+    q: "A student argues: 'Easter Island proves that environmental destruction always leads to civilisational collapse.' What is the strongest critical evaluation of this claim?",
+    options: [
+      "Agree completely — the archaeological evidence is conclusive",
+      "Disagree — Easter Island was actually saved by European contact",
+      "The claim oversimplifies: historians dispute whether deforestation alone caused the decline; rats and European slave raiding may have caused much of the population collapse. Other societies have degraded environments without collapsing.",
+      "This cannot be evaluated without a climate model"
+    ],
+    correct: 2,
+    feedback: "Excellent Criterion D thinking. A strong response acknowledges complexity, questions the dominant narrative's evidence, and avoids deterministic conclusions. The Easter Island 'ecocide' story has been challenged by Rapanui scholars and historians who cite European contact and slave raiding as primary causes of population collapse. Always ask: whose perspective does this evidence represent?"
+  },
+  {
+    crit: "Criterion D — Thinking Critically",
+    q: "How does Medha Patkar's Narmada movement best illustrate a core sustainability tension?",
+    options: [
+      "It proves that large dams are always environmentally harmful and should always be opposed",
+      "It demonstrates how development goals can conflict with environmental and social sustainability — infrastructure benefits millions while displacing and harming others",
+      "It proves that indigenous communities always oppose modernisation",
+      "It shows that the World Bank is consistently wrong about development projects"
+    ],
+    correct: 1,
+    feedback: "Correct. This is nuanced Criterion D reasoning. The Narmada dam provides water and electricity to millions — a genuine development need. But it displaced 300,000+ Adivasi people and destroyed ecosystems. There is no simple answer. Strong I&S responses acknowledge multiple stakeholder perspectives and evaluate trade-offs without taking a simplistic position."
+  },
+  {
+    crit: "Criterion D — Thinking Critically",
+    q: "Which response best reflects Criterion D thinking about Greta Thunberg's significance?",
+    options: [
+      "She is the most important climate figure in history because she inspired millions",
+      "She is not significant because she lacks scientific or policy expertise",
+      "Her significance lies in catalysing global youth political engagement and increasing pressure on governments — even though her direct policy impact is limited and debated",
+      "Her significance cannot be evaluated because she is still alive"
+    ],
+    correct: 2,
+    feedback: "Well done. This reflects nuanced Criterion D thinking — acknowledging her genuine impact (Fridays for Future, 4 million marchers, COP26 influence) while recognising limits (activist, not policymaker; direct policy impact hard to measure). Strong I&S responses evaluate evidence on both sides and reach a measured, supported conclusion."
+  },
+  {
+    crit: "Criterion D — Thinking Critically",
+    q: "Which statement best evaluates the effectiveness of indigenous co-management compared to government-only conservation?",
+    options: [
+      "Government-only conservation is always more effective because it has legal authority and scientific resources",
+      "Indigenous management is always better because indigenous communities have lived sustainably for millennia",
+      "Evidence suggests co-management often outperforms government-only conservation: indigenous territories protect 80% of remaining biodiversity on 22% of land, and Amazon deforestation is 2.5× lower inside indigenous territories",
+      "There is no reliable evidence either way — it depends entirely on the specific case"
+    ],
+    correct: 2,
+    feedback: "Excellent. This uses specific, evidence-based reasoning. The statistics (80% of biodiversity, 22% of land, 2.5× lower deforestation) are drawn from peer-reviewed research (Nature, 2021) — exactly the kind of evidence needed for Criterion B. The argument doesn't romanticise indigenous management but presents the empirical case. This is Criterion D at its best."
+  },
+  {
+    crit: "Criterion A — Knowing & Understanding",
+    q: "What is the 'ratchet mechanism' in the Paris Agreement and why is it significant?",
+    options: [
+      "A legal penalty imposed on countries that miss their NDC targets",
+      "A requirement that each country's NDCs must be reviewed and increased in ambition every 5 years",
+      "A carbon market where emission allowances automatically decrease each year",
+      "The UN process for removing countries from the agreement if they withdraw"
+    ],
+    correct: 1,
+    feedback: "Correct. The ratchet mechanism requires NDCs to be reviewed every 5 years and must represent a 'progression' beyond previous targets. It is designed to gradually increase global ambition over time — a key design feature distinguishing Paris from Kyoto's fixed targets. However, critics note the ratchet is not moving fast enough: current NDCs still track to ~2.5–3°C of warming."
+  }
+];
+
+let current = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = questions[current];
+  const dots = questions.map((_, i) => `<div class="quiz-dot ${i < current ? 'done' : i === current ? 'active' : ''}"></div>`).join('');
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="quiz-progress">${dots}</div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-criteria">${q.crit} · Question ${current + 1} of ${questions.length}</div>
+    <div class="quiz-options">
+      ${q.options.map((o, i) => `<button class="quiz-option" onclick="selectAnswer(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qfeedback"></div>
+    <button class="quiz-btn" id="qnext" onclick="nextQuestion()" disabled>
+      ${current < questions.length - 1 ? 'Next Question →' : 'See Results'}
+    </button>`;
+  answered = false;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach((o, i) => {
+    o.disabled = true;
+    if (i === q.correct) o.classList.add('correct');
+    else if (i === idx) o.classList.add('wrong');
+  });
+  if (idx === q.correct) score++;
+  const fb = document.getElementById('qfeedback');
+  fb.className = 'quiz-feedback show ' + (idx === q.correct ? 'correct' : 'wrong');
+  fb.innerHTML = (idx === q.correct ? '✅ ' : '❌ ') + q.feedback;
+  document.getElementById('qnext').disabled = false;
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) showScore();
+  else renderQuestion();
+}
+
+function showScore() {
+  const pct = Math.round(score / questions.length * 100);
+  let msg = pct >= 80 ? "Outstanding! You're very well prepared." : pct >= 60 ? "Good work — revisit the topics you missed." : "Keep revising — use the sections above to strengthen your knowledge.";
+  document.getElementById('quiz-area').innerHTML = `
+    <div class="quiz-score">
+      <div class="score-num">${score}/${questions.length}</div>
+      <div class="score-label">${pct}% · ${msg}</div>
+      <button class="quiz-btn" onclick="restartQuiz()" style="margin-top:1rem;">Try Again</button>
+    </div>`;
+}
+
+function restartQuiz() { current = 0; score = 0; renderQuestion(); }
+renderQuestion();
+</script>
+</body>
+</html>
